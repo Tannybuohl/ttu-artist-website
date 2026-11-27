@@ -1,55 +1,72 @@
-import {useEffect, useState} from 'react';
+import {useCallback, useEffect, useState} from 'react';
+import {AppRoute} from './data/artistData';
 import {Navbar} from './components/Navbar';
-import {Hero} from './components/Hero';
-import {MusicSection} from './components/MusicSection';
-import {AboutSection} from './components/AboutSection';
-import {ConnectSection} from './components/ConnectSection';
 import {Footer} from './components/Footer';
+import {HomePage} from './pages/HomePage';
+import {MusicPage} from './pages/MusicPage';
+import {VaultPage} from './pages/VaultPage';
+import {AboutPage} from './pages/AboutPage';
+import {ConnectPage} from './pages/ConnectPage';
 
-const SECTION_IDS = ['home', 'music', 'about', 'connect'] as const;
+function parseHashRoute(hash: string): AppRoute {
+  const cleaned = hash.replace(/^#/, '').trim();
+  switch (cleaned) {
+    case '/music':
+      return '/music';
+    case '/vault':
+      return '/vault';
+    case '/about':
+      return '/about';
+    case '/connect':
+      return '/connect';
+    case '':
+    case '/':
+    default:
+      return '/';
+  }
+}
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState<string>('home');
+  const [currentRoute, setCurrentRoute] = useState<AppRoute>(() =>
+    parseHashRoute(window.location.hash),
+  );
 
   useEffect(() => {
-    const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
-      (el): el is HTMLElement => el !== null,
-    );
-
-    if (sections.length === 0) {
-      return;
+    if (!window.location.hash) {
+      window.history.replaceState(null, '', '#/');
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    const handleHashChange = () => {
+      setCurrentRoute(parseHashRoute(window.location.hash));
+      window.scrollTo({top: 0, behavior: 'instant'});
+    };
 
-        if (visible.length > 0) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-25% 0px -45% 0px',
-        threshold: [0.1, 0.35, 0.6],
-      },
-    );
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+  const navigate = useCallback((route: AppRoute) => {
+    const targetHash = `#${route}`;
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+      window.scrollTo({top: 0, behavior: 'instant'});
+    } else {
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+    setCurrentRoute(route);
   }, []);
 
   return (
     <div className="min-h-screen bg-[#121820] text-[#EDF2F7] flex flex-col">
-      <Navbar activeSection={activeSection} />
+      <Navbar currentRoute={currentRoute} onNavigate={navigate} />
       <main className="flex-1">
-        <Hero />
-        <MusicSection />
-        <AboutSection />
-        <ConnectSection />
+        {currentRoute === '/' && <HomePage onNavigate={navigate} />}
+        {currentRoute === '/music' && <MusicPage onNavigate={navigate} />}
+        {currentRoute === '/vault' && <VaultPage />}
+        {currentRoute === '/about' && <AboutPage />}
+        {currentRoute === '/connect' && <ConnectPage />}
       </main>
-      <Footer />
+      <Footer currentRoute={currentRoute} onNavigate={navigate} />
     </div>
   );
 }

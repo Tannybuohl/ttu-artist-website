@@ -1,23 +1,45 @@
-export function Footer() {
-  const scrollToTop = (event: React.MouseEvent<HTMLAnchorElement>) => {
+import {AppRoute, NAV_ROUTES} from '../data/artistData';
+
+interface FooterProps {
+  currentRoute: AppRoute;
+  onNavigate: (route: AppRoute) => void;
+}
+
+export function Footer({currentRoute, onNavigate}: FooterProps) {
+  const handleLinkClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    route: AppRoute,
+  ) => {
     event.preventDefault();
-    window.scrollTo({top: 0, behavior: 'smooth'});
+    onNavigate(route);
   };
 
   return (
-    <footer className="w-full bg-[#121820]">
-      <div className="max-w-[1440px] mx-auto px-8 lg:px-12 py-8 flex items-center justify-between gap-6">
+    <footer className="w-full bg-[#121820] border-t border-[#7E99B3]/20">
+      <div className="max-w-[1440px] mx-auto px-8 lg:px-12 py-8 flex flex-wrap items-center justify-between gap-6">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#7E99B3]">
           TTU — VERIFIED PRO
         </p>
 
-        <a
-          href="#home"
-          onClick={scrollToTop}
-          className="font-mono text-xs uppercase tracking-[0.18em] text-[#7E99B3] hover:text-[#FF2A6D] transition-colors duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#05D9E8]"
-        >
-          HOME
-        </a>
+        <nav aria-label="Footer" className="flex items-center gap-6">
+          {NAV_ROUTES.map((item) => {
+            const isActive = currentRoute === item.route;
+            return (
+              <a
+                key={item.route}
+                href={`#${item.route}`}
+                onClick={(e) => handleLinkClick(e, item.route)}
+                className={`font-mono text-xs uppercase tracking-[0.16em] whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#05D9E8] ${
+                  isActive
+                    ? 'text-[#FF2A6D]'
+                    : 'text-[#7E99B3] hover:text-[#EDF2F7]'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
       </div>
     </footer>
   );
