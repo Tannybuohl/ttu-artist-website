@@ -10,15 +10,15 @@ export function AboutPage() {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <div className="w-full">
+    <div className="w-full max-w-full overflow-x-hidden">
       <section className="w-full border-b border-[#7E99B3]/20">
-        <div className="max-w-[1440px] mx-auto px-8 lg:px-12 pt-14 pb-12 lg:pt-20 lg:pb-16">
-          <div className="flex flex-wrap items-end justify-between gap-8">
+        <div className="responsive-container px-4 sm:px-8 lg:px-12 pt-10 pb-10 sm:pt-14 sm:pb-12 lg:pt-20 lg:pb-16">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 sm:gap-8">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF2A6D]">
                 ABOUT
               </p>
-              <h1 className="mt-3 text-5xl lg:text-7xl font-bold tracking-tight text-[#EDF2F7]">
+              <h1 className="mt-3 text-[clamp(2.75rem,10vw,4.5rem)] leading-[1.02] font-bold tracking-tight text-[#EDF2F7]">
                 TTU
               </h1>
             </div>
@@ -35,20 +35,20 @@ export function AboutPage() {
       </section>
 
       <section className="w-full border-b border-[#7E99B3]/20">
-        <div className="max-w-[1440px] mx-auto px-8 lg:px-12 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-          <div className="lg:col-span-8 border border-[#7E99B3]/25 bg-[#161E28]/65 p-10 lg:p-12 flex flex-col justify-between gap-10">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#05D9E8]">
+        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-10 sm:py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-stretch">
+          <div className="lg:col-span-8 border border-[#7E99B3]/25 bg-[#161E28]/65 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#05D9E8]">
               BIO
             </span>
 
-            <blockquote className="text-2xl lg:text-[28px] leading-[1.55] font-normal text-[#EDF2F7]">
+            <blockquote className="text-lg sm:text-2xl lg:text-[28px] leading-[1.6] font-normal text-[#EDF2F7]">
               {ARTIST_BIO}
             </blockquote>
           </div>
 
           <div className="lg:col-span-4 flex flex-col gap-6">
-            <div className="border border-[#7E99B3]/25 bg-[#161E28]/65 p-8">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#7E99B3]">
+            <div className="border border-[#7E99B3]/25 bg-[#161E28]/65 p-6 sm:p-8">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#7E99B3]">
                 LOCATION
               </p>
               <p className="mt-3 text-2xl lg:text-3xl font-bold tracking-tight text-[#EDF2F7]">
@@ -56,8 +56,8 @@ export function AboutPage() {
               </p>
             </div>
 
-            <div className="border border-[#7E99B3]/25 bg-[#161E28]/65 p-8">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#7E99B3]">
+            <div className="border border-[#7E99B3]/25 bg-[#161E28]/65 p-6 sm:p-8">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#7E99B3]">
                 GENRE
               </p>
               <p className="mt-3 text-xl font-bold tracking-tight text-[#FF2A6D]">
@@ -65,7 +65,7 @@ export function AboutPage() {
               </p>
             </div>
 
-            <div className="relative flex-1 min-h-[160px] border border-[#7E99B3]/25 bg-[#161E28] overflow-hidden">
+            <div className="relative flex-1 min-h-[180px] border border-[#7E99B3]/25 bg-[#161E28] overflow-hidden">
               {!imgFailed ? (
                 <img
                   src={RAIN_IMAGE_SRC}
@@ -90,14 +90,14 @@ export function AboutPage() {
       </section>
 
       <section className="w-full border-b border-[#7E99B3]/20">
-        <div className="max-w-[1440px] mx-auto px-8 lg:px-12 py-12 lg:py-16">
+        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-10 sm:py-12 lg:py-16">
           <div className="grid grid-cols-1 md:grid-cols-3 border border-[#7E99B3]/20 bg-[#161E28]/60 divide-y md:divide-y-0 md:divide-x divide-[#7E99B3]/20">
             {ARTIST_STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="px-8 py-8 flex items-baseline justify-between gap-4"
+                className="px-6 py-6 sm:px-8 sm:py-8 flex items-baseline justify-between gap-4"
               >
-                <span className="text-4xl lg:text-5xl font-bold tracking-tight text-[#EDF2F7] tabular-nums">
+                <span className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#EDF2F7] tabular-nums">
                   {stat.value}
                 </span>
                 <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#7E99B3]">
@@ -110,16 +110,16 @@ export function AboutPage() {
       </section>
 
       <section className="w-full">
-        <div className="max-w-[1440px] mx-auto px-8 lg:px-12 py-12 lg:py-16">
+        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-10 sm:py-12 lg:py-16">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#7E99B3]">
             INFLUENCES
           </p>
 
-          <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {INFLUENCES.map((artist, index) => (
               <li
                 key={artist}
-                className="border border-[#7E99B3]/25 bg-[#161E28]/65 p-8 flex flex-col justify-between min-h-[140px]"
+                className="border border-[#7E99B3]/25 bg-[#161E28]/65 p-6 sm:p-8 flex flex-col justify-between min-h-[120px] sm:min-h-[140px]"
               >
                 <span className="font-mono text-xs tracking-[0.16em] text-[#05D9E8] tabular-nums">
                   0{index + 1}

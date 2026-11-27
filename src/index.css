@@ -11,17 +11,60 @@
 }
 
 @layer base {
-  html {
-    background-color: #121820;
-    color: #edf2f7;
-    font-family: var(--font-sans);
-    scroll-behavior: smooth;
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    min-width: 0;
   }
 
+  html,
   body {
     background-color: #121820;
     color: #edf2f7;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    scroll-behavior: smooth;
     overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+  }
+}
+
+.responsive-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 0;
+}
+
+@media (max-width: 1024px) {
+  .responsive-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .responsive-container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .mobile-stack-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .responsive-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 }
 

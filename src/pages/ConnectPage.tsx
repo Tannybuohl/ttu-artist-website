@@ -4,30 +4,30 @@ import {Waveform} from '../components/Waveform';
 
 export function ConnectPage() {
   return (
-    <div className="w-full">
+    <div className="w-full max-w-full overflow-x-hidden">
       <section className="w-full border-b border-[#7E99B3]/20">
-        <div className="max-w-[1440px] mx-auto px-8 lg:px-12 pt-14 pb-12 lg:pt-20 lg:pb-16">
-          <div className="flex flex-wrap items-end justify-between gap-8">
+        <div className="responsive-container px-4 sm:px-8 lg:px-12 pt-10 pb-10 sm:pt-14 sm:pb-12 lg:pt-20 lg:pb-16">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 sm:gap-8">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF2A6D]">
                 CONNECT
               </p>
-              <h1 className="mt-3 text-5xl lg:text-7xl font-bold tracking-tight text-[#EDF2F7]">
+              <h1 className="mt-3 text-[clamp(2.25rem,8.5vw,4.5rem)] leading-[1.05] font-bold tracking-tight text-[#EDF2F7]">
                 Connect &amp; Collab
               </h1>
-              <p className="mt-4 text-2xl font-medium text-[#05D9E8]">
+              <p className="mt-4 text-xl sm:text-2xl font-medium text-[#05D9E8]">
                 Send collabs!
               </p>
             </div>
 
-            <Waveform bars={24} className="h-10" />
+            <Waveform bars={22} className="h-9 sm:h-10 max-w-full overflow-hidden" />
           </div>
         </div>
       </section>
 
       <section className="w-full">
-        <div className="max-w-[1440px] mx-auto px-8 lg:px-12 py-14 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
             {SOCIAL_LINKS.map((item, idx) => {
               const hoverBorder =
                 item.accent === 'pink'
@@ -49,21 +49,21 @@ export function ConnectPage() {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group border border-[#7E99B3]/25 bg-[#161E28]/70 hover:bg-[#1A2431] ${hoverBorder} p-10 flex flex-col justify-between min-h-[300px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#05D9E8]`}
+                  className={`group border border-[#7E99B3]/25 bg-[#161E28]/70 hover:bg-[#1A2431] ${hoverBorder} p-6 sm:p-10 flex flex-col justify-between min-h-[200px] sm:min-h-[260px] lg:min-h-[300px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#05D9E8]`}
                 >
                   <div className="flex items-start justify-between gap-4">
                     <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#7E99B3] tabular-nums">
                       0{idx + 1} / {item.platform}
                     </span>
                     <ArrowUpRight
-                      className={`w-6 h-6 text-[#7E99B3] ${hoverText} group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-150`}
+                      className={`w-6 h-6 text-[#7E99B3] ${hoverText} group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-150 shrink-0`}
                       aria-hidden="true"
                     />
                   </div>
 
-                  <div className="space-y-4">
+                  <div className="space-y-4 mt-8">
                     <h2
-                      className={`text-4xl font-bold tracking-tight text-[#EDF2F7] ${hoverText} transition-colors duration-150`}
+                      className={`text-3xl sm:text-4xl font-bold tracking-tight text-[#EDF2F7] ${hoverText} transition-colors duration-150`}
                     >
                       {item.platform}
                     </h2>
