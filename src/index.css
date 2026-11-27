@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-bleak-bg: #121820;
+  --color-bleak-surface: #161e28;
+  --color-bleak-accent: #ff2a6d;
+  --color-bleak-slate: #7e99b3;
+  --color-bleak-cyan: #05d9e8;
+}
+
+@layer base {
+  html {
+    background-color: #121820;
+    color: #edf2f7;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #121820;
+    color: #edf2f7;
+    overflow-x: hidden;
+  }
+}
+
+@keyframes waveformPulse {
+  0%,
+  100% {
+    transform: scaleY(0.26);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.waveform-bar {
+  transform-origin: bottom center;
+  animation-name: waveformPulse;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .waveform-bar {
+    animation: none;
+    transform: scaleY(0.65);
+    opacity: 0.75;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "TTU",
+  "description": "TTU — Trap Punk / Hip-Hop artist from Verona, VA, USA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
