@@ -1,6 +1,7 @@
 import {useCallback, useEffect, useState} from 'react';
 import {AppRoute} from './data/artistData';
 import {Navbar} from './components/Navbar';
+import {MarqueeStrip} from './components/MarqueeStrip';
 import {Footer} from './components/Footer';
 import {HomePage} from './pages/HomePage';
 import {MusicPage} from './pages/MusicPage';
@@ -59,13 +60,14 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#121820] text-[#EDF2F7] flex flex-col">
       <Navbar currentRoute={currentRoute} onNavigate={navigate} />
-      <main className="flex-1">
+      <main key={currentRoute} className="flex-1 page-enter">
         {currentRoute === '/' && <HomePage onNavigate={navigate} />}
         {currentRoute === '/music' && <MusicPage onNavigate={navigate} />}
         {currentRoute === '/collections' && <CollectionsPage />}
         {currentRoute === '/about' && <AboutPage onNavigate={navigate} />}
         {currentRoute === '/connect' && <ConnectPage onNavigate={navigate} />}
       </main>
+      <MarqueeStrip />
       <Footer currentRoute={currentRoute} onNavigate={navigate} />
     </div>
   );

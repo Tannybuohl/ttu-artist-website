@@ -7,6 +7,8 @@ import {
   BANDLAB_TRACKS_URL,
   PLATFORMS,
 } from '../data/artistData';
+import {CountUp} from '../components/CountUp';
+import {Reveal} from '../components/Reveal';
 import {Waveform} from '../components/Waveform';
 
 interface ConnectPageProps {
@@ -29,36 +31,44 @@ export function ConnectPage({onNavigate}: ConnectPageProps) {
         <div className="responsive-container px-4 sm:px-8 lg:px-12 pt-10 pb-10 sm:pt-14 sm:pb-12 lg:pt-20 lg:pb-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 sm:gap-8">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF2A6D]">
+              <p className="hero-slam font-mono text-xs uppercase tracking-[0.2em] text-[#FF2A6D]">
                 CONNECT
               </p>
-              <h1 className="mt-3 text-[clamp(2.25rem,8.5vw,4.5rem)] leading-[1.05] font-bold tracking-tight text-[#EDF2F7]">
+              <h1
+                style={{animationDelay: '70ms'}}
+                className="hero-slam mt-3 text-[clamp(2.25rem,8.5vw,4.5rem)] leading-[1.05] font-bold tracking-tight text-[#EDF2F7]"
+              >
                 Connect &amp; Collab
               </h1>
-              <p className="mt-4 text-xl sm:text-2xl font-medium text-[#05D9E8]">
+              <p
+                style={{animationDelay: '130ms'}}
+                className="hero-slam mt-4 text-xl sm:text-2xl font-medium text-[#05D9E8]"
+              >
                 Send collabs!
               </p>
             </div>
 
-            <Waveform
-              bars={22}
-              className="h-9 sm:h-10 max-w-full overflow-hidden"
-            />
+            <div style={{animationDelay: '160ms'}} className="hero-slam">
+              <Waveform
+                bars={22}
+                className="h-9 sm:h-10 max-w-full overflow-hidden"
+              />
+            </div>
           </div>
         </div>
       </section>
 
       {/* Section 2: All 4 Platform Link Cards */}
       <section className="w-full border-b border-[#7E99B3]/20">
-        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-10 sm:py-14">
+        <Reveal className="responsive-container px-4 sm:px-8 lg:px-12 py-10 sm:py-14">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {PLATFORMS.map((item, idx) => {
               const hoverBorder =
                 item.accent === 'pink'
-                  ? 'hover:border-[#FF2A6D]'
+                  ? 'hover:border-[#FF2A6D] hover:shadow-[0_12px_28px_rgba(255,42,109,0.16)]'
                   : item.accent === 'cyan'
-                    ? 'hover:border-[#05D9E8]'
-                    : 'hover:border-[#EDF2F7]/65';
+                    ? 'hover:border-[#05D9E8] hover:shadow-[0_12px_28px_rgba(5,217,232,0.14)]'
+                    : 'hover:border-[#EDF2F7]/65 hover:shadow-[0_12px_28px_rgba(126,153,179,0.12)]';
 
               const hoverText =
                 item.accent === 'pink'
@@ -68,65 +78,69 @@ export function ConnectPage({onNavigate}: ConnectPageProps) {
                     : 'group-hover:text-[#EDF2F7]';
 
               return (
-                <a
-                  key={item.platform}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`group border border-[#7E99B3]/25 bg-[#161E28]/70 hover:bg-[#1A2431] ${hoverBorder} p-6 sm:p-8 flex flex-col justify-between min-h-[220px] sm:min-h-[260px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#05D9E8]`}
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#7E99B3] tabular-nums">
-                      0{idx + 1} / {item.platform}
-                    </span>
-                    <ArrowUpRight
-                      className={`w-5 h-5 text-[#7E99B3] ${hoverText} group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-150 shrink-0`}
-                      aria-hidden="true"
-                    />
-                  </div>
-
-                  <div className="space-y-3 mt-8">
-                    <h2
-                      className={`text-3xl font-bold tracking-tight text-[#EDF2F7] ${hoverText} transition-colors duration-150`}
-                    >
-                      {item.platform}
-                    </h2>
-
-                    <p className="font-mono text-xs text-[#05D9E8]">
-                      {item.handle}
-                    </p>
-
-                    <div className="pt-3 border-t border-[#7E99B3]/20 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[#7E99B3] tabular-nums">
-                      {item.details.map((detail, index) => (
-                        <span
-                          key={detail}
-                          className="inline-flex items-center gap-2.5"
-                        >
-                          <span className="text-[#EDF2F7]/90">{detail}</span>
-                          {index < item.details.length - 1 && (
-                            <span
-                              aria-hidden="true"
-                              className="text-[#7E99B3]/40"
-                            >
-                              ·
-                            </span>
-                          )}
-                        </span>
-                      ))}
+                <Reveal key={item.platform} delayMs={idx * 50}>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`group border border-[#7E99B3]/25 bg-[#161E28]/70 hover:bg-[#1A2431] hover:-translate-y-0.5 ${hoverBorder} p-6 sm:p-8 flex flex-col justify-between min-h-[220px] sm:min-h-[260px] h-full transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#05D9E8]`}
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#7E99B3] tabular-nums">
+                        0{idx + 1} / {item.platform}
+                      </span>
+                      <ArrowUpRight
+                        className={`w-5 h-5 text-[#7E99B3] ${hoverText} group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-150 shrink-0`}
+                        aria-hidden="true"
+                      />
                     </div>
-                  </div>
-                </a>
+
+                    <div className="space-y-3 mt-8">
+                      <h2
+                        className={`text-3xl font-bold tracking-tight text-[#EDF2F7] ${hoverText} transition-colors duration-150`}
+                      >
+                        {item.platform}
+                      </h2>
+
+                      <p className="font-mono text-xs text-[#05D9E8]">
+                        {item.handle}
+                      </p>
+
+                      <div className="pt-3 border-t border-[#7E99B3]/20 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[#7E99B3] tabular-nums">
+                        {item.details.map((detail, index) => (
+                          <span
+                            key={detail}
+                            className="inline-flex items-center gap-2.5"
+                          >
+                            <span className="text-[#EDF2F7]/90">{detail}</span>
+                            {index < item.details.length - 1 && (
+                              <span
+                                aria-hidden="true"
+                                className="text-[#7E99B3]/40"
+                              >
+                                ·
+                              </span>
+                            )}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </a>
+                </Reveal>
               );
             })}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Section 3: BandLab Profile Spotlight */}
       <section className="w-full border-b border-[#7E99B3]/20">
-        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-10 sm:py-14">
+        <Reveal className="responsive-container px-4 sm:px-8 lg:px-12 py-10 sm:py-14">
           <div className="border border-[#7E99B3]/25 bg-[#161E28]/65 p-6 sm:p-10 space-y-8">
-            <div className="flex flex-wrap items-end justify-between gap-6 pb-6 border-b border-[#7E99B3]/20">
+            <Reveal
+              variant="left"
+              className="flex flex-wrap items-end justify-between gap-6 pb-6 border-b border-[#7E99B3]/20"
+            >
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF2A6D]">
                   BANDLAB — VERIFIED
@@ -140,12 +154,12 @@ export function ConnectPage({onNavigate}: ConnectPageProps) {
                 href={BANDLAB_PROFILE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] px-6 py-3 bg-[#FF2A6D] hover:bg-[#ff407d] text-white font-semibold text-base transition-colors duration-150 whitespace-nowrap"
+                className="neon-pulse-accent inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] px-6 py-3 bg-[#FF2A6D] hover:bg-[#ff407d] text-white font-semibold text-base transition-colors duration-150 whitespace-nowrap"
               >
                 <span>Open BandLab</span>
                 <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </a>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-3 border border-[#7E99B3]/20 bg-[#121820]/60 divide-y md:divide-y-0 md:divide-x divide-[#7E99B3]/20">
               {ARTIST_STATS.map((stat) => (
@@ -153,9 +167,10 @@ export function ConnectPage({onNavigate}: ConnectPageProps) {
                   key={stat.label}
                   className="px-6 py-5 flex items-baseline justify-between gap-4"
                 >
-                  <span className="text-2xl sm:text-3xl font-bold text-[#EDF2F7] tabular-nums">
-                    {stat.value}
-                  </span>
+                  <CountUp
+                    value={stat.value}
+                    className="text-2xl sm:text-3xl font-bold text-[#EDF2F7] tabular-nums"
+                  />
                   <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#7E99B3]">
                     {stat.label}
                   </span>
@@ -184,12 +199,12 @@ export function ConnectPage({onNavigate}: ConnectPageProps) {
               </a>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Section 4 & 5: TikTok & YouTube Detailed Spotlights */}
       <section className="w-full border-b border-[#7E99B3]/20">
-        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+        <Reveal className="responsive-container px-4 sm:px-8 lg:px-12 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
           <div className="border border-[#7E99B3]/25 bg-[#161E28]/65 p-6 sm:p-10 flex flex-col justify-between gap-8">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-4">
@@ -197,7 +212,8 @@ export function ConnectPage({onNavigate}: ConnectPageProps) {
                   TIKTOK
                 </span>
                 <span className="font-mono text-xs text-[#7E99B3] tabular-nums">
-                  253 followers · 914 likes
+                  <CountUp value="253" /> followers · <CountUp value="914" />{' '}
+                  likes
                 </span>
               </div>
               <h2 className="text-3xl font-bold text-[#EDF2F7]">@iamthettu</h2>
@@ -238,7 +254,7 @@ export function ConnectPage({onNavigate}: ConnectPageProps) {
                   Shaken XTTU
                 </span>
                 <span className="font-mono text-xs text-[#05D9E8] tabular-nums">
-                  3:33 · 12 views
+                  3:33 · <CountUp value="12" /> views
                 </span>
               </div>
             </div>
@@ -253,17 +269,17 @@ export function ConnectPage({onNavigate}: ConnectPageProps) {
               <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </a>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Section 6: Instagram & Collab Navigation */}
       <section className="w-full">
-        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <Reveal className="responsive-container px-4 sm:px-8 lg:px-12 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <a
             href="https://www.instagram.com/t.t.u_mike"
             target="_blank"
             rel="noopener noreferrer"
-            className="group lg:col-span-6 border border-[#7E99B3]/25 hover:border-[#05D9E8] bg-[#161E28]/65 p-6 sm:p-8 flex items-center justify-between gap-4 transition-colors duration-150"
+            className="group lg:col-span-6 border border-[#7E99B3]/25 hover:border-[#05D9E8] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(5,217,232,0.12)] bg-[#161E28]/65 p-6 sm:p-8 flex items-center justify-between gap-4 transition-all duration-150"
           >
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#05D9E8]">
@@ -308,7 +324,7 @@ export function ConnectPage({onNavigate}: ConnectPageProps) {
               </a>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

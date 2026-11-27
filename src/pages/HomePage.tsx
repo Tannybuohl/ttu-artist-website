@@ -11,6 +11,9 @@ import {
   TALENTS,
   TOP_TRACKS,
 } from '../data/artistData';
+import {CountUp} from '../components/CountUp';
+import {MarqueeStrip} from '../components/MarqueeStrip';
+import {Reveal} from '../components/Reveal';
 import {TrackCover} from '../components/TrackCover';
 import {Waveform} from '../components/Waveform';
 
@@ -31,13 +34,13 @@ export function HomePage({onNavigate}: HomePageProps) {
 
   return (
     <div className="w-full max-w-full overflow-x-hidden">
-      {/* Section 1: Hero (preserved exactly) */}
-      <section className="w-full border-b border-[#7E99B3]/20">
+      {/* Section 1: Hero (preserved layout with staggered slam & cover scale) */}
+      <section className="w-full">
         <div className="responsive-container px-4 sm:px-8 lg:px-12 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-20">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-stretch">
             <div className="md:col-span-7 flex flex-col justify-between gap-8 sm:gap-12 min-w-0">
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#7E99B3]">
+                <div className="hero-slam flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#7E99B3]">
                   <span className="text-[#FF2A6D]">TRAP PUNK / HIP-HOP</span>
                   <span aria-hidden="true" className="text-[#7E99B3]/45">
                     /
@@ -49,16 +52,22 @@ export function HomePage({onNavigate}: HomePageProps) {
                   <span className="text-[#05D9E8]">BandLab verified</span>
                 </div>
 
-                <h1 className="mt-5 sm:mt-6 text-[clamp(4.5rem,17vw,12rem)] font-bold leading-[0.86] tracking-[-0.045em] text-[#EDF2F7] select-none break-words">
+                <h1
+                  style={{animationDelay: '80ms'}}
+                  className="hero-slam mt-5 sm:mt-6 text-[clamp(4.5rem,17vw,12rem)] font-bold leading-[0.86] tracking-[-0.045em] text-[#EDF2F7] select-none break-words"
+                >
                   TTU
                 </h1>
               </div>
 
-              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+              <div
+                style={{animationDelay: '160ms'}}
+                className="hero-slam flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4"
+              >
                 <a
                   href="#/music"
                   onClick={(e) => handleRouteClick(e, '/music')}
-                  className="inline-flex items-center justify-center sm:justify-start gap-2.5 min-h-[44px] px-7 py-3.5 bg-[#FF2A6D] hover:bg-[#ff407d] text-white font-semibold text-base tracking-wide transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#05D9E8]"
+                  className="neon-pulse-accent inline-flex items-center justify-center sm:justify-start gap-2.5 min-h-[44px] px-7 py-3.5 bg-[#FF2A6D] hover:bg-[#ff407d] text-white font-semibold text-base tracking-wide transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#05D9E8]"
                 >
                   <span>Music</span>
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -90,7 +99,7 @@ export function HomePage({onNavigate}: HomePageProps) {
                 href={FEATURED_TRACK.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative w-full min-h-[300px] sm:min-h-[380px] lg:min-h-[420px] border border-[#7E99B3]/25 hover:border-[#FF2A6D]/75 bg-[#161E28] overflow-hidden flex flex-col justify-between p-6 sm:p-8 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#05D9E8]"
+                className="hero-cover-in group relative w-full min-h-[300px] sm:min-h-[380px] lg:min-h-[420px] border border-[#7E99B3]/25 hover:border-[#FF2A6D]/75 bg-[#161E28] overflow-hidden flex flex-col justify-between p-6 sm:p-8 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#05D9E8]"
               >
                 {!imgFailed ? (
                   <img
@@ -98,7 +107,7 @@ export function HomePage({onNavigate}: HomePageProps) {
                     alt={`${FEATURED_TRACK.title} cover art`}
                     referrerPolicy="no-referrer"
                     onError={() => setImgFailed(true)}
-                    className="absolute inset-0 w-full h-full object-cover opacity-65 group-hover:scale-[1.02] transition-transform duration-500 ease-out"
+                    className="absolute inset-0 w-full h-full object-cover opacity-65 group-hover:scale-105 transition-transform duration-300 ease-out"
                   />
                 ) : (
                   <div
@@ -153,15 +162,19 @@ export function HomePage({onNavigate}: HomePageProps) {
           </div>
 
           {/* Section 2: Stats Strip */}
-          <div className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-3 border border-[#7E99B3]/20 bg-[#161E28]/60 divide-y md:divide-y-0 md:divide-x divide-[#7E99B3]/20">
+          <div
+            style={{animationDelay: '220ms'}}
+            className="hero-slam mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-3 border border-[#7E99B3]/20 bg-[#161E28]/60 divide-y md:divide-y-0 md:divide-x divide-[#7E99B3]/20"
+          >
             {ARTIST_STATS.map((stat) => (
               <div
                 key={stat.label}
                 className="px-6 py-6 sm:px-8 sm:py-8 flex items-baseline justify-between gap-4"
               >
-                <span className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#EDF2F7] tabular-nums">
-                  {stat.value}
-                </span>
+                <CountUp
+                  value={stat.value}
+                  className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#EDF2F7] tabular-nums"
+                />
                 <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#7E99B3]">
                   {stat.label}
                 </span>
@@ -171,9 +184,12 @@ export function HomePage({onNavigate}: HomePageProps) {
         </div>
       </section>
 
-      {/* Section 3: Featured Dividance Typographic Spotlight */}
+      {/* Scrolling Bleak Neon Marquee Strip */}
+      <MarqueeStrip />
+
+      {/* Section 3: Featured Dividance Spotlight */}
       <section className="w-full border-b border-[#7E99B3]/20">
-        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
+        <Reveal className="responsive-container px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             <div className="lg:col-span-5 border border-[#7E99B3]/25 bg-gradient-to-br from-[#19222E] via-[#121820] to-[#231422] p-8 sm:p-10 flex flex-col justify-between min-h-[240px]">
               <div className="flex items-center justify-between gap-4">
@@ -185,7 +201,7 @@ export function HomePage({onNavigate}: HomePageProps) {
                 </span>
               </div>
 
-              <div className="my-8 flex items-center gap-5">
+              <div className="group my-8 flex items-center gap-5">
                 <TrackCover
                   src={FEATURED_TRACK.cover}
                   alt={`${FEATURED_TRACK.title} cover art`}
@@ -207,7 +223,10 @@ export function HomePage({onNavigate}: HomePageProps) {
             </div>
 
             <div className="lg:col-span-7 border border-[#7E99B3]/25 bg-[#161E28]/55 p-8 sm:p-10 flex flex-col justify-between gap-8">
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#7E99B3]/20">
+              <Reveal
+                variant="left"
+                className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#7E99B3]/20"
+              >
                 <div>
                   <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF2A6D]">
                     TOP STREAMED TRACK
@@ -219,7 +238,7 @@ export function HomePage({onNavigate}: HomePageProps) {
                 <span className="font-mono text-2xl font-bold text-[#05D9E8] tabular-nums">
                   {FEATURED_TRACK.duration}
                 </span>
-              </div>
+              </Reveal>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                 <div>
@@ -227,7 +246,7 @@ export function HomePage({onNavigate}: HomePageProps) {
                     PLAYS
                   </p>
                   <p className="mt-1.5 text-2xl font-bold text-[#EDF2F7] tabular-nums">
-                    6.49K
+                    <CountUp value="6.49K" />
                   </p>
                 </div>
                 <div>
@@ -261,13 +280,16 @@ export function HomePage({onNavigate}: HomePageProps) {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Section 4: Top Tracks Preview (Top 8) */}
       <section className="w-full border-b border-[#7E99B3]/20">
-        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-12 sm:py-16 space-y-8">
-          <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#7E99B3]/20">
+        <Reveal className="responsive-container px-4 sm:px-8 lg:px-12 py-12 sm:py-16 space-y-8">
+          <Reveal
+            variant="left"
+            className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#7E99B3]/20"
+          >
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF2A6D]">
                 MUSIC
@@ -285,55 +307,58 @@ export function HomePage({onNavigate}: HomePageProps) {
               <span>Full Music Page</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </a>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {TOP_TRACKS.map((track) => (
-              <a
-                key={track.rank}
-                href={track.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group border border-[#7E99B3]/20 hover:border-[#FF2A6D] bg-[#161E28]/60 hover:bg-[#1C2634] p-6 flex flex-col justify-between min-h-[155px] transition-colors duration-150"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <TrackCover
-                      src={track.cover}
-                      alt={`${track.title} cover art`}
-                      rankLabel={track.rank}
-                      className="w-12 h-12"
+            {TOP_TRACKS.map((track, idx) => (
+              <Reveal key={track.rank} delayMs={idx * 45}>
+                <a
+                  href={track.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group border border-[#7E99B3]/20 hover:border-[#FF2A6D] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(255,42,109,0.14)] bg-[#161E28]/60 hover:bg-[#1C2634] p-6 flex flex-col justify-between min-h-[155px] h-full transition-all duration-200"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <TrackCover
+                        src={track.cover}
+                        alt={`${track.title} cover art`}
+                        rankLabel={track.rank}
+                        className="w-12 h-12"
+                      />
+                      <span className="font-mono text-xl font-bold text-[#7E99B3] group-hover:text-[#FF2A6D] tabular-nums transition-colors duration-150">
+                        {track.rank}
+                      </span>
+                    </div>
+                    <ArrowUpRight
+                      className="w-4 h-4 text-[#7E99B3]/60 group-hover:text-[#FF2A6D] shrink-0"
+                      aria-hidden="true"
                     />
-                    <span className="font-mono text-xl font-bold text-[#7E99B3] group-hover:text-[#FF2A6D] tabular-nums transition-colors duration-150">
-                      {track.rank}
-                    </span>
                   </div>
-                  <ArrowUpRight
-                    className="w-4 h-4 text-[#7E99B3]/60 group-hover:text-[#FF2A6D] shrink-0"
-                    aria-hidden="true"
-                  />
-                </div>
 
-                <div className="mt-6 space-y-2">
-                  <h3 className="text-lg font-bold tracking-tight text-[#EDF2F7] group-hover:text-[#FF2A6D] transition-colors duration-150 break-words">
-                    {track.title}
-                  </h3>
-                  <div className="flex items-center justify-between gap-3 font-mono text-xs text-[#7E99B3] tabular-nums">
-                    <span>{track.plays} plays</span>
-                    {track.duration && (
-                      <span className="text-[#05D9E8]">{track.duration}</span>
-                    )}
+                  <div className="mt-6 space-y-2">
+                    <h3 className="text-lg font-bold tracking-tight text-[#EDF2F7] group-hover:text-[#FF2A6D] transition-colors duration-150 break-words">
+                      {track.title}
+                    </h3>
+                    <div className="flex items-center justify-between gap-3 font-mono text-xs text-[#7E99B3] tabular-nums">
+                      <span>
+                        <CountUp value={track.plays} /> plays
+                      </span>
+                      {track.duration && (
+                        <span className="text-[#05D9E8]">{track.duration}</span>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </a>
+                </a>
+              </Reveal>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Section 5: About Teaser (Bio + Influences + Talents) */}
       <section className="w-full border-b border-[#7E99B3]/20">
-        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <Reveal className="responsive-container px-4 sm:px-8 lg:px-12 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-7 border border-[#7E99B3]/25 bg-[#161E28]/65 p-6 sm:p-10 flex flex-col justify-between gap-8">
             <div className="flex items-center justify-between gap-4">
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#05D9E8]">
@@ -391,7 +416,7 @@ export function HomePage({onNavigate}: HomePageProps) {
             <a
               href="#/collections"
               onClick={(e) => handleRouteClick(e, '/collections')}
-              className="group border border-[#7E99B3]/25 hover:border-[#FF2A6D] bg-[#121820]/60 p-5 flex items-center justify-between gap-4 transition-colors duration-150"
+              className="group border border-[#7E99B3]/25 hover:border-[#FF2A6D] hover:-translate-y-0.5 bg-[#121820]/60 p-5 flex items-center justify-between gap-4 transition-all duration-150"
             >
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#05D9E8]">
@@ -407,13 +432,16 @@ export function HomePage({onNavigate}: HomePageProps) {
               />
             </a>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Section 6: Platforms Strip + Connect CTA */}
       <section className="w-full">
-        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-12 sm:py-16 space-y-10">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+        <Reveal className="responsive-container px-4 sm:px-8 lg:px-12 py-12 sm:py-16 space-y-10">
+          <Reveal
+            variant="left"
+            className="flex flex-wrap items-end justify-between gap-4"
+          >
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#05D9E8]">
                 PLATFORMS
@@ -431,39 +459,40 @@ export function HomePage({onNavigate}: HomePageProps) {
               <span>Send collabs!</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </a>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {PLATFORMS.map((item) => (
-              <a
-                key={item.platform}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group border border-[#7E99B3]/25 hover:border-[#05D9E8] bg-[#161E28]/65 p-6 flex flex-col justify-between min-h-[150px] transition-colors duration-150"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#7E99B3]">
-                    {item.handle}
-                  </span>
-                  <ArrowUpRight
-                    className="w-4 h-4 text-[#7E99B3] group-hover:text-[#05D9E8] shrink-0"
-                    aria-hidden="true"
-                  />
-                </div>
+            {PLATFORMS.map((item, idx) => (
+              <Reveal key={item.platform} delayMs={idx * 45}>
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group border border-[#7E99B3]/25 hover:border-[#05D9E8] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(5,217,232,0.12)] bg-[#161E28]/65 p-6 flex flex-col justify-between min-h-[150px] h-full transition-all duration-200"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#7E99B3]">
+                      {item.handle}
+                    </span>
+                    <ArrowUpRight
+                      className="w-4 h-4 text-[#7E99B3] group-hover:text-[#05D9E8] shrink-0"
+                      aria-hidden="true"
+                    />
+                  </div>
 
-                <div className="mt-6">
-                  <h3 className="text-2xl font-bold text-[#EDF2F7] group-hover:text-[#05D9E8] transition-colors duration-150">
-                    {item.platform}
-                  </h3>
-                  <p className="mt-1.5 font-mono text-xs text-[#7E99B3] tabular-nums">
-                    {item.details.join(' · ')}
-                  </p>
-                </div>
-              </a>
+                  <div className="mt-6">
+                    <h3 className="text-2xl font-bold text-[#EDF2F7] group-hover:text-[#05D9E8] transition-colors duration-150">
+                      {item.platform}
+                    </h3>
+                    <p className="mt-1.5 font-mono text-xs text-[#7E99B3] tabular-nums">
+                      {item.details.join(' · ')}
+                    </p>
+                  </div>
+                </a>
+              </Reveal>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );
