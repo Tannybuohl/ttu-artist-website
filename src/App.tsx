@@ -4,7 +4,7 @@ import {Navbar} from './components/Navbar';
 import {Footer} from './components/Footer';
 import {HomePage} from './pages/HomePage';
 import {MusicPage} from './pages/MusicPage';
-import {VaultPage} from './pages/VaultPage';
+import {CollectionsPage} from './pages/CollectionsPage';
 import {AboutPage} from './pages/AboutPage';
 import {ConnectPage} from './pages/ConnectPage';
 
@@ -13,8 +13,8 @@ function parseHashRoute(hash: string): AppRoute {
   switch (cleaned) {
     case '/music':
       return '/music';
-    case '/vault':
-      return '/vault';
+    case '/collections':
+      return '/collections';
     case '/about':
       return '/about';
     case '/connect':
@@ -62,9 +62,9 @@ export default function App() {
       <main className="flex-1">
         {currentRoute === '/' && <HomePage onNavigate={navigate} />}
         {currentRoute === '/music' && <MusicPage onNavigate={navigate} />}
-        {currentRoute === '/vault' && <VaultPage />}
-        {currentRoute === '/about' && <AboutPage />}
-        {currentRoute === '/connect' && <ConnectPage />}
+        {currentRoute === '/collections' && <CollectionsPage />}
+        {currentRoute === '/about' && <AboutPage onNavigate={navigate} />}
+        {currentRoute === '/connect' && <ConnectPage onNavigate={navigate} />}
       </main>
       <Footer currentRoute={currentRoute} onNavigate={navigate} />
     </div>

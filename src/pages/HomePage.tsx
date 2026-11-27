@@ -1,12 +1,15 @@
 import {useState} from 'react';
 import {ArrowRight, ArrowUpRight} from 'lucide-react';
 import {
+  ARTIST_BIO,
   ARTIST_STATS,
   AppRoute,
   BANDLAB_TRACKS_URL,
   FEATURED_TRACK,
   INFLUENCES,
+  PLATFORMS,
   RAIN_IMAGE_SRC,
+  TALENTS,
   TOP_TRACKS,
 } from '../data/artistData';
 import {Waveform} from '../components/Waveform';
@@ -28,12 +31,13 @@ export function HomePage({onNavigate}: HomePageProps) {
 
   return (
     <div className="w-full max-w-full overflow-x-hidden">
+      {/* Section 1: Hero (preserved exactly) */}
       <section className="w-full border-b border-[#7E99B3]/20">
         <div className="responsive-container px-4 sm:px-8 lg:px-12 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-20">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-stretch">
             <div className="md:col-span-7 flex flex-col justify-between gap-8 sm:gap-12 min-w-0">
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#7E99B3]">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#7E99B3]">
                   <span className="text-[#FF2A6D]">TRAP PUNK / HIP-HOP</span>
                   <span aria-hidden="true" className="text-[#7E99B3]/45">
                     /
@@ -144,6 +148,7 @@ export function HomePage({onNavigate}: HomePageProps) {
             </div>
           </div>
 
+          {/* Section 2: Stats Strip */}
           <div className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-3 border border-[#7E99B3]/20 bg-[#161E28]/60 divide-y md:divide-y-0 md:divide-x divide-[#7E99B3]/20">
             {ARTIST_STATS.map((stat) => (
               <div
@@ -162,113 +167,280 @@ export function HomePage({onNavigate}: HomePageProps) {
         </div>
       </section>
 
-      <section className="w-full">
-        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
-          <div className="lg:col-span-7 border border-[#7E99B3]/20 bg-[#161E28]/50 p-6 sm:p-8 flex flex-col justify-between gap-6 sm:gap-8 min-w-0">
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#7E99B3]/20">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF2A6D]">
-                  MUSIC
-                </p>
-                <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[#EDF2F7]">
-                  Top Tracks
+      {/* Section 3: Featured Dividance Typographic Spotlight */}
+      <section className="w-full border-b border-[#7E99B3]/20">
+        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-5 border border-[#7E99B3]/25 bg-gradient-to-br from-[#19222E] via-[#121820] to-[#231422] p-8 sm:p-10 flex flex-col justify-between min-h-[240px]">
+              <div className="flex items-center justify-between gap-4">
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#05D9E8]">
+                  01 / FEATURED TRACK
+                </span>
+                <span className="font-mono text-xs text-[#7E99B3] tabular-nums">
+                  {FEATURED_TRACK.date}
+                </span>
+              </div>
+
+              <div className="my-8">
+                <span className="block font-mono text-5xl sm:text-6xl font-bold text-[#FF2A6D]/85 tabular-nums leading-none">
+                  01
+                </span>
+                <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-[#EDF2F7]">
+                  {FEATURED_TRACK.title}
                 </h2>
               </div>
 
+              <Waveform bars={24} className="max-w-full overflow-hidden" />
+            </div>
+
+            <div className="lg:col-span-7 border border-[#7E99B3]/25 bg-[#161E28]/55 p-8 sm:p-10 flex flex-col justify-between gap-8">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#7E99B3]/20">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF2A6D]">
+                    TOP STREAMED TRACK
+                  </p>
+                  <h3 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#EDF2F7]">
+                    {FEATURED_TRACK.title}
+                  </h3>
+                </div>
+                <span className="font-mono text-2xl font-bold text-[#05D9E8] tabular-nums">
+                  {FEATURED_TRACK.duration}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#7E99B3]">
+                    PLAYS
+                  </p>
+                  <p className="mt-1.5 text-2xl font-bold text-[#EDF2F7] tabular-nums">
+                    6.49K
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#7E99B3]">
+                    RELEASED
+                  </p>
+                  <p className="mt-1.5 text-2xl font-bold text-[#EDF2F7] tabular-nums">
+                    {FEATURED_TRACK.date}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#7E99B3]">
+                    DISCOGRAPHY
+                  </p>
+                  <p className="mt-1.5 text-lg font-bold text-[#EDF2F7]">
+                    0 LP / 0 EP
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href={FEATURED_TRACK.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto min-h-[44px] px-7 py-3.5 bg-[#FF2A6D] hover:bg-[#ff407d] text-white font-semibold text-base transition-colors duration-150 whitespace-nowrap"
+                >
+                  <span>Stream Dividance on BandLab</span>
+                  <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 4: Top Tracks Preview (Top 8) */}
+      <section className="w-full border-b border-[#7E99B3]/20">
+        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-12 sm:py-16 space-y-8">
+          <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#7E99B3]/20">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF2A6D]">
+                MUSIC
+              </p>
+              <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#EDF2F7]">
+                Top Tracks
+              </h2>
+            </div>
+
+            <a
+              href="#/music"
+              onClick={(e) => handleRouteClick(e, '/music')}
+              className="inline-flex items-center gap-2 min-h-[44px] py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#05D9E8] hover:text-[#EDF2F7] transition-colors duration-150 whitespace-nowrap"
+            >
+              <span>Full Music Page</span>
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {TOP_TRACKS.map((track) => (
               <a
-                href="#/music"
-                onClick={(e) => handleRouteClick(e, '/music')}
-                className="inline-flex items-center gap-2 min-h-[44px] py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#05D9E8] hover:text-[#EDF2F7] transition-colors duration-150 whitespace-nowrap"
+                key={track.rank}
+                href={track.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group border border-[#7E99B3]/20 hover:border-[#FF2A6D] bg-[#161E28]/60 hover:bg-[#1C2634] p-6 flex flex-col justify-between min-h-[155px] transition-colors duration-150"
               >
-                <span>All 8 Tracks</span>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-mono text-2xl font-bold text-[#7E99B3] group-hover:text-[#FF2A6D] tabular-nums transition-colors duration-150">
+                    {track.rank}
+                  </span>
+                  <ArrowUpRight
+                    className="w-4 h-4 text-[#7E99B3]/60 group-hover:text-[#FF2A6D] shrink-0"
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <div className="mt-6 space-y-2">
+                  <h3 className="text-lg font-bold tracking-tight text-[#EDF2F7] group-hover:text-[#FF2A6D] transition-colors duration-150 break-words">
+                    {track.title}
+                  </h3>
+                  <div className="flex items-center justify-between gap-3 font-mono text-xs text-[#7E99B3] tabular-nums">
+                    <span>{track.plays} plays</span>
+                    {track.duration && (
+                      <span className="text-[#05D9E8]">{track.duration}</span>
+                    )}
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 5: About Teaser (Bio + Influences + Talents) */}
+      <section className="w-full border-b border-[#7E99B3]/20">
+        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div className="lg:col-span-7 border border-[#7E99B3]/25 bg-[#161E28]/65 p-6 sm:p-10 flex flex-col justify-between gap-8">
+            <div className="flex items-center justify-between gap-4">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#05D9E8]">
+                ABOUT TTU
+              </span>
+              <a
+                href="#/about"
+                onClick={(e) => handleRouteClick(e, '/about')}
+                className="inline-flex items-center gap-2 min-h-[44px] py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#FF2A6D] hover:text-[#EDF2F7] transition-colors duration-150"
+              >
+                <span>Read About</span>
                 <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </a>
             </div>
 
-            <div className="divide-y divide-[#7E99B3]/15">
-              {TOP_TRACKS.slice(0, 4).map((track) => (
-                <a
-                  key={track.rank}
-                  href={track.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col sm:grid sm:grid-cols-[44px_1fr_90px_70px] sm:items-center gap-1 sm:gap-0 min-h-[48px] py-3.5 hover:bg-[#1C2634] px-3 -mx-3 transition-colors duration-150"
-                >
-                  <div className="flex items-baseline gap-3 sm:contents">
-                    <span className="font-mono text-xs text-[#7E99B3] group-hover:text-[#FF2A6D] tabular-nums shrink-0">
-                      {track.rank}
+            <blockquote className="text-lg sm:text-xl lg:text-2xl leading-[1.6] font-normal text-[#EDF2F7]">
+              {ARTIST_BIO}
+            </blockquote>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-4 border-t border-[#7E99B3]/20 font-mono text-xs uppercase tracking-[0.14em] text-[#7E99B3]">
+              {TALENTS.map((talent, idx) => (
+                <span key={talent} className="inline-flex items-center gap-4">
+                  <span className="text-[#EDF2F7]">{talent}</span>
+                  {idx < TALENTS.length - 1 && (
+                    <span aria-hidden="true" className="text-[#7E99B3]/40">
+                      /
                     </span>
-                    <span className="text-base font-medium text-[#EDF2F7] group-hover:text-[#FF2A6D] sm:truncate sm:pr-3">
-                      {track.title}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-4 pl-7 sm:pl-0 sm:contents">
-                    <span className="sm:text-right font-mono text-xs text-[#7E99B3] tabular-nums">
-                      {track.plays}
-                    </span>
-                    <span className="sm:text-right font-mono text-xs text-[#05D9E8] tabular-nums">
-                      {track.duration ?? ''}
-                    </span>
-                  </div>
-                </a>
+                  )}
+                </span>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-5 flex flex-col gap-6 min-w-0">
-            <a
-              href="#/vault"
-              onClick={(e) => handleRouteClick(e, '/vault')}
-              className="group border border-[#7E99B3]/25 hover:border-[#FF2A6D] bg-[#161E28]/70 p-6 sm:p-8 flex flex-col justify-between gap-6 min-h-[140px] transition-colors duration-150"
-            >
-              <div className="flex items-center justify-between gap-4">
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#05D9E8]">
-                  THE VAULT
-                </span>
-                <ArrowRight
-                  className="w-4 h-4 text-[#7E99B3] group-hover:text-[#FF2A6D] group-hover:translate-x-0.5 transition-all duration-150 shrink-0"
-                  aria-hidden="true"
-                />
-              </div>
+          <div className="lg:col-span-5 border border-[#7E99B3]/25 bg-[#161E28]/65 p-6 sm:p-10 flex flex-col justify-between gap-6">
+            <div className="flex items-center justify-between gap-4">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#7E99B3]">
+                INFLUENCES
+              </span>
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#05D9E8]">
+                Verona, VA, USA
+              </span>
+            </div>
 
+            <div className="flex flex-wrap gap-2.5">
+              {INFLUENCES.map((artist) => (
+                <span
+                  key={artist}
+                  className="border border-[#7E99B3]/20 bg-[#121820]/75 px-3.5 py-2 text-base font-medium text-[#EDF2F7]"
+                >
+                  {artist}
+                </span>
+              ))}
+            </div>
+
+            <a
+              href="#/collections"
+              onClick={(e) => handleRouteClick(e, '/collections')}
+              className="group border border-[#7E99B3]/25 hover:border-[#FF2A6D] bg-[#121820]/60 p-5 flex items-center justify-between gap-4 transition-colors duration-150"
+            >
               <div>
-                <h3 className="text-2xl font-bold tracking-tight text-[#EDF2F7] group-hover:text-[#FF2A6D] transition-colors duration-150">
-                  The Vault
-                </h3>
-                <p className="mt-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#7E99B3]">
-                  14 tracks · 0 LP / 0 EP — no albums
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#05D9E8]">
+                  COLLECTIONS
+                </p>
+                <p className="mt-1 text-lg font-bold text-[#EDF2F7] group-hover:text-[#FF2A6D] transition-colors duration-150">
+                  me (41) · jg (4)
                 </p>
               </div>
+              <ArrowRight
+                className="w-4 h-4 text-[#7E99B3] group-hover:text-[#FF2A6D] shrink-0"
+                aria-hidden="true"
+              />
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 6: Platforms Strip + Connect CTA */}
+      <section className="w-full">
+        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-12 sm:py-16 space-y-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#05D9E8]">
+                PLATFORMS
+              </p>
+              <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#EDF2F7]">
+                Connect &amp; Collab
+              </h2>
+            </div>
 
             <a
-              href="#/about"
-              onClick={(e) => handleRouteClick(e, '/about')}
-              className="group border border-[#7E99B3]/25 hover:border-[#05D9E8] bg-[#161E28]/70 p-6 sm:p-8 flex-1 flex flex-col justify-between gap-6 min-h-[140px] transition-colors duration-150"
+              href="#/connect"
+              onClick={(e) => handleRouteClick(e, '/connect')}
+              className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto min-h-[44px] px-7 py-3.5 bg-[#FF2A6D] hover:bg-[#ff407d] text-white font-semibold text-base transition-colors duration-150 whitespace-nowrap"
             >
-              <div className="flex items-center justify-between gap-4">
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#7E99B3]">
-                  INFLUENCES
-                </span>
-                <ArrowRight
-                  className="w-4 h-4 text-[#7E99B3] group-hover:text-[#05D9E8] group-hover:translate-x-0.5 transition-all duration-150 shrink-0"
-                  aria-hidden="true"
-                />
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-base font-medium text-[#EDF2F7]">
-                {INFLUENCES.map((artist, idx) => (
-                  <span key={artist} className="inline-flex items-center gap-3">
-                    <span>{artist}</span>
-                    {idx < INFLUENCES.length - 1 && (
-                      <span aria-hidden="true" className="text-[#7E99B3]/40">
-                        ·
-                      </span>
-                    )}
-                  </span>
-                ))}
-              </div>
+              <span>Send collabs!</span>
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {PLATFORMS.map((item) => (
+              <a
+                key={item.platform}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group border border-[#7E99B3]/25 hover:border-[#05D9E8] bg-[#161E28]/65 p-6 flex flex-col justify-between min-h-[150px] transition-colors duration-150"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#7E99B3]">
+                    {item.handle}
+                  </span>
+                  <ArrowUpRight
+                    className="w-4 h-4 text-[#7E99B3] group-hover:text-[#05D9E8] shrink-0"
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <div className="mt-6">
+                  <h3 className="text-2xl font-bold text-[#EDF2F7] group-hover:text-[#05D9E8] transition-colors duration-150">
+                    {item.platform}
+                  </h3>
+                  <p className="mt-1.5 font-mono text-xs text-[#7E99B3] tabular-nums">
+                    {item.details.join(' · ')}
+                  </p>
+                </div>
+              </a>
+            ))}
           </div>
         </div>
       </section>

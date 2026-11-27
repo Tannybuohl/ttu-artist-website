@@ -1,16 +1,34 @@
 import {useState} from 'react';
+import {ArrowRight, ArrowUpRight} from 'lucide-react';
 import {
   ARTIST_BIO,
   ARTIST_STATS,
+  AppRoute,
+  COLLABS_AND_FEATURES,
   INFLUENCES,
+  PLATFORMS,
   RAIN_IMAGE_SRC,
+  TALENTS,
 } from '../data/artistData';
 
-export function AboutPage() {
+interface AboutPageProps {
+  onNavigate: (route: AppRoute) => void;
+}
+
+export function AboutPage({onNavigate}: AboutPageProps) {
   const [imgFailed, setImgFailed] = useState(false);
+
+  const handleRouteClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    route: AppRoute,
+  ) => {
+    event.preventDefault();
+    onNavigate(route);
+  };
 
   return (
     <div className="w-full max-w-full overflow-x-hidden">
+      {/* Section 1: About Header */}
       <section className="w-full border-b border-[#7E99B3]/20">
         <div className="responsive-container px-4 sm:px-8 lg:px-12 pt-10 pb-10 sm:pt-14 sm:pb-12 lg:pt-20 lg:pb-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 sm:gap-8">
@@ -29,11 +47,16 @@ export function AboutPage() {
                 /
               </span>
               <span>Verona, VA, USA</span>
+              <span aria-hidden="true" className="text-[#7E99B3]/45">
+                /
+              </span>
+              <span className="text-[#05D9E8]">BandLab verified</span>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Section 2: Bio Verbatim Quote Block */}
       <section className="w-full border-b border-[#7E99B3]/20">
         <div className="responsive-container px-4 sm:px-8 lg:px-12 py-10 sm:py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-stretch">
           <div className="lg:col-span-8 border border-[#7E99B3]/25 bg-[#161E28]/65 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
@@ -89,8 +112,9 @@ export function AboutPage() {
         </div>
       </section>
 
+      {/* Section 3: Stats & Discography */}
       <section className="w-full border-b border-[#7E99B3]/20">
-        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-10 sm:py-12 lg:py-16">
+        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-10 sm:py-14 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-3 border border-[#7E99B3]/20 bg-[#161E28]/60 divide-y md:divide-y-0 md:divide-x divide-[#7E99B3]/20">
             {ARTIST_STATS.map((stat) => (
               <div
@@ -106,30 +130,131 @@ export function AboutPage() {
               </div>
             ))}
           </div>
+
+          <div className="border border-[#7E99B3]/20 bg-[#161E28]/45 px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#7E99B3]">
+              0 LP / 0 EP — no albums
+            </span>
+            <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#05D9E8]">
+              Verona, VA, USA
+            </span>
+          </div>
         </div>
       </section>
 
-      <section className="w-full">
-        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-10 sm:py-12 lg:py-16">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#7E99B3]">
-            INFLUENCES
+      {/* Section 4: Talents */}
+      <section className="w-full border-b border-[#7E99B3]/20">
+        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-10 sm:py-14">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF2A6D]">
+            TALENTS
           </p>
-
-          <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {INFLUENCES.map((artist, index) => (
-              <li
-                key={artist}
-                className="border border-[#7E99B3]/25 bg-[#161E28]/65 p-6 sm:p-8 flex flex-col justify-between min-h-[120px] sm:min-h-[140px]"
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+            {TALENTS.map((talent, idx) => (
+              <div
+                key={talent}
+                className="border border-[#7E99B3]/25 bg-[#161E28]/65 p-6 sm:p-8 flex flex-col justify-between min-h-[130px]"
               >
                 <span className="font-mono text-xs tracking-[0.16em] text-[#05D9E8] tabular-nums">
-                  0{index + 1}
+                  0{idx + 1}
                 </span>
-                <span className="text-2xl font-bold tracking-tight text-[#EDF2F7]">
-                  {artist}
+                <span className="text-2xl sm:text-3xl font-bold tracking-tight text-[#EDF2F7]">
+                  {talent}
                 </span>
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 5: Influences (All 10) + Collabs & Features */}
+      <section className="w-full border-b border-[#7E99B3]/20">
+        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-10 sm:py-14 space-y-12">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#7E99B3]">
+              INFLUENCES
+            </p>
+
+            <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              {INFLUENCES.map((artist, index) => (
+                <li
+                  key={artist}
+                  className="border border-[#7E99B3]/25 bg-[#161E28]/65 p-6 flex flex-col justify-between min-h-[120px]"
+                >
+                  <span className="font-mono text-xs tracking-[0.16em] text-[#05D9E8] tabular-nums">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-xl font-bold tracking-tight text-[#EDF2F7]">
+                    {artist}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF2A6D]">
+              COLLABS &amp; FEATURES
+            </p>
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {COLLABS_AND_FEATURES.map((collab, idx) => (
+                <div
+                  key={collab}
+                  className="border border-[#7E99B3]/25 bg-[#161E28]/65 p-6 flex flex-col justify-between min-h-[120px]"
+                >
+                  <span className="font-mono text-xs tracking-[0.16em] text-[#FF2A6D] tabular-nums">
+                    0{idx + 1}
+                  </span>
+                  <span className="text-xl font-bold tracking-tight text-[#EDF2F7]">
+                    {collab}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 6: Platforms Strip */}
+      <section className="w-full">
+        <div className="responsive-container px-4 sm:px-8 lg:px-12 py-10 sm:py-14 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#05D9E8]">
+              PLATFORMS
+            </p>
+            <a
+              href="#/connect"
+              onClick={(e) => handleRouteClick(e, '/connect')}
+              className="inline-flex items-center gap-2 min-h-[44px] py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#FF2A6D] hover:text-[#EDF2F7] transition-colors duration-150"
+            >
+              <span>Connect &amp; Collab</span>
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {PLATFORMS.map((item) => (
+              <a
+                key={item.platform}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group border border-[#7E99B3]/25 hover:border-[#05D9E8] bg-[#161E28]/65 p-6 flex flex-col justify-between min-h-[140px] transition-colors duration-150"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#7E99B3]">
+                    {item.handle}
+                  </span>
+                  <ArrowUpRight
+                    className="w-4 h-4 text-[#7E99B3] group-hover:text-[#05D9E8] shrink-0"
+                    aria-hidden="true"
+                  />
+                </div>
+                <span className="mt-6 text-2xl font-bold text-[#EDF2F7] group-hover:text-[#05D9E8] transition-colors duration-150">
+                  {item.platform}
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
     </div>
