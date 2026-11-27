@@ -8,10 +8,10 @@ import {
   FEATURED_TRACK,
   INFLUENCES,
   PLATFORMS,
-  RAIN_IMAGE_SRC,
   TALENTS,
   TOP_TRACKS,
 } from '../data/artistData';
+import {TrackCover} from '../components/TrackCover';
 import {Waveform} from '../components/Waveform';
 
 interface HomePageProps {
@@ -94,8 +94,8 @@ export function HomePage({onNavigate}: HomePageProps) {
               >
                 {!imgFailed ? (
                   <img
-                    src={RAIN_IMAGE_SRC}
-                    alt="Winter rain droplets streaked across dark glass reflecting distant red and cyan lights"
+                    src={FEATURED_TRACK.cover}
+                    alt={`${FEATURED_TRACK.title} cover art`}
                     referrerPolicy="no-referrer"
                     onError={() => setImgFailed(true)}
                     className="absolute inset-0 w-full h-full object-cover opacity-65 group-hover:scale-[1.02] transition-transform duration-500 ease-out"
@@ -103,8 +103,12 @@ export function HomePage({onNavigate}: HomePageProps) {
                 ) : (
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-br from-[#1A2432] via-[#121820] to-[#1E1420]"
-                  />
+                    className="absolute inset-0 bg-gradient-to-br from-[#1A2432] via-[#121820] to-[#231422] flex items-center justify-center"
+                  >
+                    <span className="font-mono text-7xl font-bold text-[#FF2A6D]/25 select-none">
+                      01
+                    </span>
+                  </div>
                 )}
 
                 <div
@@ -181,13 +185,22 @@ export function HomePage({onNavigate}: HomePageProps) {
                 </span>
               </div>
 
-              <div className="my-8">
-                <span className="block font-mono text-5xl sm:text-6xl font-bold text-[#FF2A6D]/85 tabular-nums leading-none">
-                  01
-                </span>
-                <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-[#EDF2F7]">
-                  {FEATURED_TRACK.title}
-                </h2>
+              <div className="my-8 flex items-center gap-5">
+                <TrackCover
+                  src={FEATURED_TRACK.cover}
+                  alt={`${FEATURED_TRACK.title} cover art`}
+                  rankLabel="01"
+                  className="w-24 h-24 sm:w-28 sm:h-28"
+                  labelClassName="text-2xl"
+                />
+                <div className="min-w-0">
+                  <span className="block font-mono text-2xl sm:text-3xl font-bold text-[#FF2A6D]/85 tabular-nums leading-none">
+                    01
+                  </span>
+                  <h2 className="mt-2.5 text-2xl sm:text-4xl font-bold tracking-tight text-[#EDF2F7] break-words">
+                    {FEATURED_TRACK.title}
+                  </h2>
+                </div>
               </div>
 
               <Waveform bars={24} className="max-w-full overflow-hidden" />
@@ -283,10 +296,18 @@ export function HomePage({onNavigate}: HomePageProps) {
                 rel="noopener noreferrer"
                 className="group border border-[#7E99B3]/20 hover:border-[#FF2A6D] bg-[#161E28]/60 hover:bg-[#1C2634] p-6 flex flex-col justify-between min-h-[155px] transition-colors duration-150"
               >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-2xl font-bold text-[#7E99B3] group-hover:text-[#FF2A6D] tabular-nums transition-colors duration-150">
-                    {track.rank}
-                  </span>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <TrackCover
+                      src={track.cover}
+                      alt={`${track.title} cover art`}
+                      rankLabel={track.rank}
+                      className="w-12 h-12"
+                    />
+                    <span className="font-mono text-xl font-bold text-[#7E99B3] group-hover:text-[#FF2A6D] tabular-nums transition-colors duration-150">
+                      {track.rank}
+                    </span>
+                  </div>
                   <ArrowUpRight
                     className="w-4 h-4 text-[#7E99B3]/60 group-hover:text-[#FF2A6D] shrink-0"
                     aria-hidden="true"

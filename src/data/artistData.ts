@@ -16,6 +16,7 @@ export interface TrackItem {
   playsRatio: number;
   duration?: string;
   url: string;
+  cover: string;
 }
 
 export const NAV_ROUTES: ReadonlyArray<{route: AppRoute; label: string}> = [
@@ -38,6 +39,8 @@ export const FEATURED_TRACK = {
   duration: '3:39',
   date: '23 Jul 2025',
   url: BANDLAB_TRACKS_URL,
+  cover:
+    'https://bl-prod-images.azureedge.net/v1.3/songs/a99cb3e3-6580-443c-8b96-2d050cd237c0/',
 } as const;
 
 export const TOP_TRACKS: TrackItem[] = [
@@ -48,6 +51,8 @@ export const TOP_TRACKS: TrackItem[] = [
     playsRatio: 1,
     duration: '3:39',
     url: BANDLAB_TRACKS_URL,
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/a99cb3e3-6580-443c-8b96-2d050cd237c0/',
   },
   {
     rank: '02',
@@ -55,6 +60,8 @@ export const TOP_TRACKS: TrackItem[] = [
     plays: '2.55K',
     playsRatio: 2.55 / 6.49,
     url: BANDLAB_TRACKS_URL,
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/ee2fbde7-d153-4652-9b31-c5ec3e9881fa/',
   },
   {
     rank: '03',
@@ -62,6 +69,8 @@ export const TOP_TRACKS: TrackItem[] = [
     plays: '2.4K',
     playsRatio: 2.4 / 6.49,
     url: BANDLAB_TRACKS_URL,
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/ea34afbb-5891-4980-8e18-47f542550958/',
   },
   {
     rank: '04',
@@ -69,6 +78,8 @@ export const TOP_TRACKS: TrackItem[] = [
     plays: '2.09K',
     playsRatio: 2.09 / 6.49,
     url: BANDLAB_TRACKS_URL,
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/54015e8c-2c8e-47e6-99d1-7eb5009db0e6/',
   },
   {
     rank: '05',
@@ -76,6 +87,8 @@ export const TOP_TRACKS: TrackItem[] = [
     plays: '1.99K',
     playsRatio: 1.99 / 6.49,
     url: BANDLAB_TRACKS_URL,
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/09fadd08-4259-4bf1-a0b2-7ebc7fcb6264/',
   },
   {
     rank: '06',
@@ -83,6 +96,8 @@ export const TOP_TRACKS: TrackItem[] = [
     plays: '1.66K',
     playsRatio: 1.66 / 6.49,
     url: BANDLAB_TRACKS_URL,
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/8e981366-fe82-44b0-b3bf-bd10818dc6f7/',
   },
   {
     rank: '07',
@@ -90,6 +105,8 @@ export const TOP_TRACKS: TrackItem[] = [
     plays: '1.09K',
     playsRatio: 1.09 / 6.49,
     url: BANDLAB_TRACKS_URL,
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/dae4680b-095a-47f8-945a-a8aa5bc06083/',
   },
   {
     rank: '08',
@@ -97,6 +114,8 @@ export const TOP_TRACKS: TrackItem[] = [
     plays: '1.09K',
     playsRatio: 1.09 / 6.49,
     url: BANDLAB_TRACKS_URL,
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/b1988491-020a-46c0-8cfe-e10865df4ab4/',
   },
 ];
 
@@ -168,6 +187,17 @@ export const ME_COLLECTION_TRACKS = [
   '(Love Invasion) xTTU — Kidontcare',
   '(MJWYBMV) xTTU. Lil Peep Type Beat.',
 ] as const;
+
+export const COLLECTION_TRACK_COVERS: Record<string, string> = {
+  'Im ready feat kidontcare':
+    'https://bl-prod-images.azureedge.net/v1.3/users/a6db1e0d-46b7-4b5d-a31f-b2bdc74e6ef9/',
+  'Im TTU':
+    'https://bl-prod-images.azureedge.net/v1.3/users/a6db1e0d-46b7-4b5d-a31f-b2bdc74e6ef9/',
+  'Slayin Drake x 21 Savage':
+    'https://bl-prod-images.azureedge.net/v1.3/users/a6db1e0d-46b7-4b5d-a31f-b2bdc74e6ef9/',
+  '(MJWYBMV) xTTU. Lil Peep Type Beat.':
+    'https://bl-prod-images.azureedge.net/v1.3/songs/1046123b-3c22-4485-8871-24971db265a3/',
+};
 
 export const JG_COLLECTION_TRACKS = [
   {title: 'Precision', duration: '3:32'},

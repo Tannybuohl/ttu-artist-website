@@ -6,7 +6,11 @@ export interface CatalogTrack {
   date: string;
   duration: string;
   url: string;
+  cover: string;
 }
+
+const AVATAR_COVER =
+  'https://bl-prod-images.azureedge.net/v1.3/users/a6db1e0d-46b7-4b5d-a31f-b2bdc74e6ef9/';
 
 export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
   {
@@ -17,6 +21,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '23 Jul 2025',
     duration: '3:39',
     url: 'https://www.bandlab.com/track/40c51114-fc67-f011-8dc9-000d3a960be3',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/a99cb3e3-6580-443c-8b96-2d050cd237c0/',
   },
   {
     number: 2,
@@ -26,6 +32,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '29 Apr 2025',
     duration: '3:13',
     url: 'https://www.bandlab.com/track/dc80207f-3825-f011-8b3d-000d3aa44618',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/ee2fbde7-d153-4652-9b31-c5ec3e9881fa/',
   },
   {
     number: 3,
@@ -35,6 +43,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '03 Mar 2025',
     duration: '2:06',
     url: 'https://www.bandlab.com/track/bed1f4f2-7bf8-ef11-90c9-00224848fea7',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/ea34afbb-5891-4980-8e18-47f542550958/',
   },
   {
     number: 4,
@@ -44,6 +54,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '01 Jan 2026',
     duration: '2:57',
     url: 'https://www.bandlab.com/track/bdd0c4a8-4ee7-f011-819b-6045bd3096b1',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/54015e8c-2c8e-47e6-99d1-7eb5009db0e6/',
   },
   {
     number: 5,
@@ -53,6 +65,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '05 Jan 2026',
     duration: '2:58',
     url: 'https://www.bandlab.com/track/d827a3e2-cbe9-f011-819b-6045bd3096b1',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/09fadd08-4259-4bf1-a0b2-7ebc7fcb6264/',
   },
   {
     number: 6,
@@ -62,6 +76,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '09 Sept 2026',
     duration: '2:46',
     url: 'https://www.bandlab.com/track/122f32ed-cf2b-421d-b93c-d02529053995',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/8e981366-fe82-44b0-b3bf-bd10818dc6f7/',
   },
   {
     number: 7,
@@ -71,6 +87,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '04 Mar 2026',
     duration: '2:26',
     url: 'https://www.bandlab.com/track/c216ea55-8b90-4d7e-a318-31454b77a1ec',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/dae4680b-095a-47f8-945a-a8aa5bc06083/',
   },
   {
     number: 8,
@@ -80,6 +98,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '06 Jan 2026',
     duration: '3:25',
     url: 'https://www.bandlab.com/track/0e0b3889-40eb-f011-8d4d-002248444940',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/b1988491-020a-46c0-8cfe-e10865df4ab4/',
   },
   {
     number: 9,
@@ -89,6 +109,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '03 Jan 2026',
     duration: '1:55',
     url: 'https://www.bandlab.com/track/c8cd5ebf-cce8-f011-819b-6045bd3096b1',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/0742cfce-66f5-4930-9e33-c49629273bfb/',
   },
   {
     number: 10,
@@ -98,6 +120,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '10 Mar 2026',
     duration: '2:48',
     url: 'https://www.bandlab.com/track/55fa1e10-3792-46ce-b77a-c8469492ddab',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/dea18759-6e5f-450b-94be-ccfb07ede371/',
   },
   {
     number: 11,
@@ -107,6 +131,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '03 Apr 2026',
     duration: '2:33',
     url: 'https://www.bandlab.com/track/97958f03-931f-46a2-bff8-9323c51c0549',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/073de932-57c1-43e0-ad29-df743476c22e/',
   },
   {
     number: 12,
@@ -116,6 +142,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '08 Jan 2026',
     duration: '2:37',
     url: 'https://www.bandlab.com/track/9ac7cd8c-a8ec-f011-8d4d-002248444940',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/995a70b0-6400-4e31-add3-fea0be106d39/',
   },
   {
     number: 13,
@@ -125,6 +153,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '14 Feb 2026',
     duration: '2:33',
     url: 'https://www.bandlab.com/track/73086e69-d692-457e-b7bf-323a69c5338b',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/d5b95dba-05df-4769-8b3e-1d8a96a1a12a/',
   },
   {
     number: 14,
@@ -134,6 +164,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '02 Dec 2024',
     duration: '2:10',
     url: 'https://www.bandlab.com/track/d4292263-52b0-ef11-88cd-6045bd345b20',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/8e700aa9-10c4-4bae-90a9-4a070f2d711d/',
   },
   {
     number: 15,
@@ -143,6 +175,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '20 Feb 2026',
     duration: '2:48',
     url: 'https://www.bandlab.com/track/2f6191c6-58c9-4d2f-8225-e5237eb1a3a1',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/e5719689-984f-48ad-a9b2-f224f9b1f4a2/',
   },
   {
     number: 16,
@@ -152,6 +186,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '14 Oct 2024',
     duration: '1:54',
     url: 'https://www.bandlab.com/track/aa3b689f-1b8a-ef11-8474-6045bd375453',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/c782ff34-3593-4c5a-81a1-78f67921bd08/',
   },
   {
     number: 17,
@@ -161,6 +197,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '27 Mar 2026',
     duration: '2:04',
     url: 'https://www.bandlab.com/track/32f66335-8813-4596-a7be-09938da9b42b',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/087cc471-5c20-447f-93ea-846a07beae08/',
   },
   {
     number: 18,
@@ -170,6 +208,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '28 Feb 2026',
     duration: '2:42',
     url: 'https://www.bandlab.com/track/df97be3b-eb01-40ac-baa4-eda8503085de',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/587e6041-48f9-4858-a140-c056758410d1/',
   },
   {
     number: 19,
@@ -179,6 +219,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '15 Feb 2026',
     duration: '2:24',
     url: 'https://www.bandlab.com/track/ebccfbe8-b46f-4f6b-aa4d-aa52c83b9000',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/9802e61e-4aba-4ed7-bfc5-1de3777a4740/',
   },
   {
     number: 20,
@@ -188,6 +230,7 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '18 Jan 2024',
     duration: '3:25',
     url: 'https://www.bandlab.com/track/a51e2540-02b6-ee11-8926-000d3a428257',
+    cover: AVATAR_COVER,
   },
   {
     number: 21,
@@ -197,6 +240,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '23 Mar 2025',
     duration: '2:08',
     url: 'https://www.bandlab.com/track/f80f4eac-6a07-f011-aaa7-0022484892d6',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/5ea40a16-a364-4b9c-82c3-adb06ab0b65c/',
   },
   {
     number: 22,
@@ -206,6 +251,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '09 Oct 2026',
     duration: '2:46',
     url: 'https://www.bandlab.com/track/a6d6fc93-5568-4ad9-bdad-8090b032b175',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/13fc97dc-43e8-40c7-897d-a900c19f45b0/',
   },
   {
     number: 23,
@@ -215,6 +262,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '01 May 2026',
     duration: '3:46',
     url: 'https://www.bandlab.com/track/d6ddca31-63e6-466f-96fb-1dd462a3361e',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/4ac48abf-0019-4292-9bb6-a2409cce7c2c/',
   },
   {
     number: 24,
@@ -224,6 +273,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '31 Oct 2024',
     duration: '2:24',
     url: 'https://www.bandlab.com/track/9f7fafce-be97-ef11-8474-6045bd375453',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/05b2bbdb-eb4a-4a54-aef4-82fb378ee216/',
   },
   {
     number: 25,
@@ -233,6 +284,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '14 Feb 2024',
     duration: '3:16',
     url: 'https://www.bandlab.com/track/372079f0-5ecb-ee11-85f9-6045bd2e11f9',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/1046123b-3c22-4485-8871-24971db265a3/',
   },
   {
     number: 26,
@@ -242,6 +295,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '27 Jul 2025',
     duration: '2:02',
     url: 'https://www.bandlab.com/track/29cc290d-0a6b-f011-8dc9-000d3a960be3',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/a7cea1a4-eb60-4b62-ae3d-ed5132b9a55d/',
   },
   {
     number: 27,
@@ -251,6 +306,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '31 Jan 2026',
     duration: '2:12',
     url: 'https://www.bandlab.com/track/2d0834f9-53fe-f011-832e-6045bd324b5d',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/fd50b252-3626-44dd-a33e-7f0e2b5b3d64/',
   },
   {
     number: 28,
@@ -260,6 +317,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '22 Feb 2025',
     duration: '2:32',
     url: 'https://www.bandlab.com/track/d22df23d-e2eb-ef11-88f6-6045bd3473c0',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/de80739e-5117-4a9f-8067-deff8248c39a/',
   },
   {
     number: 29,
@@ -269,6 +328,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '04 Dec 2025',
     duration: '2:08',
     url: 'https://www.bandlab.com/track/16fe3954-25d1-f011-8196-000d3a96100f',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/bc8aba93-8eed-4bc6-be86-52bda883cffd/',
   },
   {
     number: 30,
@@ -278,6 +339,7 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '10 Feb 2024',
     duration: '2:52',
     url: 'https://www.bandlab.com/track/2dbbdfa6-bdc7-ee11-85f9-6045bd2e11f9',
+    cover: AVATAR_COVER,
   },
   {
     number: 31,
@@ -287,6 +349,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '19 Mar 2026',
     duration: '2:32',
     url: 'https://www.bandlab.com/track/86ea91e2-d0b3-42f9-8bef-4c233043c6f0',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/a8bce833-ce60-42b4-9fbd-587e3278cc80/',
   },
   {
     number: 32,
@@ -296,6 +360,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '15 Jul 2025',
     duration: '3:06',
     url: 'https://www.bandlab.com/track/b23fc324-d260-f011-8dc9-000d3a960be3',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/1bec14c2-5ed9-427b-a61c-279e9f5c75f2/',
   },
   {
     number: 33,
@@ -305,6 +371,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '21 Jul 2025',
     duration: '2:46',
     url: 'https://www.bandlab.com/track/5272b60d-fd65-f011-8dc9-000d3a960be3',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/0ff2790f-0c14-46d2-b290-9910d681e048/',
   },
   {
     number: 34,
@@ -314,6 +382,7 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '24 Jan 2025',
     duration: '2:39',
     url: 'https://www.bandlab.com/track/4380c7c0-eed9-ef11-88f6-6045bd3473c0',
+    cover: AVATAR_COVER,
   },
   {
     number: 35,
@@ -323,6 +392,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '13 Aug 2026',
     duration: '3:19',
     url: 'https://www.bandlab.com/track/5641a880-9909-4507-b0ef-a33b1061ca21',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/00ed85ef-c40c-410d-ac60-9a704e821437/',
   },
   {
     number: 36,
@@ -332,6 +403,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '06 Jun 2026',
     duration: '3:01',
     url: 'https://www.bandlab.com/track/0de9895d-b0a9-44c6-8ddd-9c1143e5b6a4',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/1eeae3c2-0698-47af-8aa8-1000474153a0/',
   },
   {
     number: 37,
@@ -341,6 +414,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '21 Feb 2026',
     duration: '3:03',
     url: 'https://www.bandlab.com/track/f9e0fdb2-4400-4e1d-9256-fec899e862fa',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/de1f747e-585a-4b7e-a335-46ff7bcfb3fe/',
   },
   {
     number: 38,
@@ -350,6 +425,7 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '06 Sept 2024',
     duration: '1:55',
     url: 'https://www.bandlab.com/track/81e61c8c-856c-ef11-bdfd-000d3a980db3',
+    cover: AVATAR_COVER,
   },
   {
     number: 39,
@@ -359,6 +435,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '06 Feb 2026',
     duration: '2:49',
     url: 'https://www.bandlab.com/track/fb43b6ac-9114-41c6-b369-e602e712ffb4',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/842a626a-9111-45f8-92bc-1e2e9e3bdac6/',
   },
   {
     number: 40,
@@ -368,6 +446,7 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '05 Jan 2024',
     duration: '3:29',
     url: 'https://www.bandlab.com/track/c1db2c34-97ab-ee11-8926-000d3a428257',
+    cover: AVATAR_COVER,
   },
   {
     number: 41,
@@ -377,6 +456,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '01 Mar 2025',
     duration: '2:36',
     url: 'https://www.bandlab.com/track/98479b65-e5f6-ef11-90c9-00224848fea7',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/d6ccd621-8585-4975-9d8b-14730f3ae859/',
   },
   {
     number: 42,
@@ -386,6 +467,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '26 Jul 2024',
     duration: '3:20',
     url: 'https://www.bandlab.com/track/34759918-cf4a-ef11-991a-6045bd36e0d9',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/67144009-4cca-4084-898a-24451cd2d511/',
   },
   {
     number: 43,
@@ -395,6 +478,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '06 Jul 2025',
     duration: '2:45',
     url: 'https://www.bandlab.com/track/a6d6508f-5659-f011-8dc9-6045bd38076d',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/91a38c2e-92e0-481b-9d94-4bae8769495c/',
   },
   {
     number: 44,
@@ -404,6 +489,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '25 Mar 2026',
     duration: '3:09',
     url: 'https://www.bandlab.com/track/03f1117d-4a3d-4e87-83a2-3433e21281ef',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/aca875c1-ea0a-44cb-89ba-f795a7a13133/',
   },
   {
     number: 45,
@@ -413,6 +500,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '07 Jun 2025',
     duration: '2:42',
     url: 'https://www.bandlab.com/track/84735b87-3a42-f011-a5f1-6045bd2f3017',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/696a3c36-a39d-41d5-85aa-0c742847f50d/',
   },
   {
     number: 46,
@@ -422,6 +511,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '10 Sept 2025',
     duration: '4:03',
     url: 'https://www.bandlab.com/track/5d46fbc8-5f8e-f011-b480-6045bd35f0e2',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/9493de86-442c-4ca0-8bd6-45003deec5ee/',
   },
   {
     number: 47,
@@ -431,6 +522,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '21 Jun 2025',
     duration: '2:33',
     url: 'https://www.bandlab.com/track/662a0dad-c34e-f011-8f7d-6045bd381261',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/e79fef99-2479-48d3-8bb1-0bcbbc3bb6a8/',
   },
   {
     number: 48,
@@ -440,6 +533,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '31 Mar 2025',
     duration: '3:53',
     url: 'https://www.bandlab.com/track/14c393a5-730e-f011-aaa7-0022484892d6',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/1df8b6e8-d7df-4c56-abab-0becb33e3f54/',
   },
   {
     number: 49,
@@ -449,6 +544,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '06 Sept 2024',
     duration: '2:31',
     url: 'https://www.bandlab.com/track/a4a249eb-716c-ef11-bdfd-000d3a980db3',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/34dd8541-d86e-478e-a12b-489b17ac4477/',
   },
   {
     number: 50,
@@ -458,6 +555,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '09 Nov 2024',
     duration: '3:50',
     url: 'https://www.bandlab.com/track/688bdaea-ac9e-ef11-8474-6045bd375453',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/d85d8e9f-0793-4d2d-ab2a-b17f1b137c8d/',
   },
   {
     number: 51,
@@ -467,6 +566,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '21 Mar 2025',
     duration: '2:15',
     url: 'https://www.bandlab.com/track/c143fa1f-9906-f011-aaa7-0022484892d6',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/02d04349-e75f-40bc-832a-bd5942debae2/',
   },
   {
     number: 52,
@@ -476,6 +577,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '19 Dec 2025',
     duration: '2:29',
     url: 'https://www.bandlab.com/track/32fb1be2-b3dc-f011-819b-6045bd3096b1',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/7b21d4c0-76f1-4206-bf41-b6909cd983e7/',
   },
   {
     number: 53,
@@ -485,6 +588,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '15 Dec 2024',
     duration: '2:35',
     url: 'https://www.bandlab.com/track/9ff8bae2-62b9-ef11-88cd-6045bd345b20',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/3dfd3f8c-094f-414e-a739-ca721d62441d/',
   },
   {
     number: 54,
@@ -494,6 +599,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '16 Jan 2026',
     duration: '3:11',
     url: 'https://www.bandlab.com/track/441eb973-74f2-f011-8d4d-002248444940',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/6febde9f-bd7f-4014-a5c5-42d1accdb264/',
   },
   {
     number: 55,
@@ -503,6 +610,7 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '05 Jan 2024',
     duration: '2:08',
     url: 'https://www.bandlab.com/track/89991597-70ab-ee11-8926-000d3a428257',
+    cover: AVATAR_COVER,
   },
   {
     number: 56,
@@ -512,6 +620,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '07 May 2025',
     duration: '3:25',
     url: 'https://www.bandlab.com/track/88d4ccbb-1c2a-f011-8b3d-000d3aa44618',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/d504abf2-4b46-4f18-9b6c-306f66682e7f/',
   },
   {
     number: 57,
@@ -521,6 +631,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '05 Nov 2024',
     duration: '3:28',
     url: 'https://www.bandlab.com/track/a381f7fe-b19b-ef11-8474-6045bd375453',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/041fe51c-5dd4-4511-b7e6-068b75b2b3ec/',
   },
   {
     number: 58,
@@ -530,6 +642,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '27 Feb 2025',
     duration: '2:56',
     url: 'https://www.bandlab.com/track/bdc4fe20-52f5-ef11-90c9-00224848fea7',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/3684ee07-1855-44de-956d-82893266eabe/',
   },
   {
     number: 59,
@@ -539,6 +653,8 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '04 Jan 2025',
     duration: '2:56',
     url: 'https://www.bandlab.com/track/3a26cacd-a8ca-ef11-88cd-6045bd345b20',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/93bb234d-2a0b-4b79-98dc-7105a548d063/',
   },
   {
     number: 60,
@@ -548,5 +664,7 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '20 May 2026',
     duration: '1:28',
     url: 'https://www.bandlab.com/track/8e201af5-b72b-4be0-90a5-0384aa27a963',
+    cover:
+      'https://bl-prod-images.azureedge.net/v1.3/songs/ffad5f7b-43e9-427f-86d9-c6473239f7b7/',
   },
 ];

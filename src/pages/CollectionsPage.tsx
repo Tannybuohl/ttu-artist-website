@@ -2,11 +2,13 @@ import {useState} from 'react';
 import {ArrowUpRight} from 'lucide-react';
 import {
   BANDLAB_COLLECTIONS_URL,
+  COLLECTION_TRACK_COVERS,
   JG_COLLECTION_URL,
   JG_COLLECTION_TRACKS,
   ME_COLLECTION_TRACKS,
   ME_COLLECTION_URL,
 } from '../data/artistData';
+import {TrackCover} from '../components/TrackCover';
 import {Waveform} from '../components/Waveform';
 
 export function CollectionsPage() {
@@ -247,6 +249,7 @@ export function CollectionsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {ME_COLLECTION_TRACKS.map((title, idx) => {
               const num = String(idx + 1).padStart(2, '0');
+              const coverUrl = COLLECTION_TRACK_COVERS[title];
               return (
                 <a
                   key={`${num}-${title}`}
@@ -255,10 +258,18 @@ export function CollectionsPage() {
                   rel="noopener noreferrer"
                   className="group border border-[#7E99B3]/20 hover:border-[#FF2A6D] bg-[#161E28]/55 hover:bg-[#1C2634] p-5 sm:p-6 min-h-[104px] flex flex-col justify-between gap-4 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#05D9E8]"
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-xs tracking-[0.16em] text-[#7E99B3] group-hover:text-[#FF2A6D] tabular-nums transition-colors duration-150">
-                      {num}
-                    </span>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <TrackCover
+                        src={coverUrl}
+                        alt={`${title} cover art`}
+                        rankLabel={num}
+                        className="w-11 h-11"
+                      />
+                      <span className="font-mono text-xs tracking-[0.16em] text-[#7E99B3] group-hover:text-[#FF2A6D] tabular-nums transition-colors duration-150">
+                        {num}
+                      </span>
+                    </div>
                     <ArrowUpRight
                       className="w-4 h-4 text-[#7E99B3]/60 group-hover:text-[#FF2A6D] transition-colors duration-150 shrink-0"
                       aria-hidden="true"

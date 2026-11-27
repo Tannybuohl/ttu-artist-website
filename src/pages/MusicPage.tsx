@@ -10,6 +10,7 @@ import {
   TOP_TRACKS,
 } from '../data/artistData';
 import {CatalogTrack, FULL_CATALOG_TRACKS} from '../data/catalogData';
+import {TrackCover} from '../components/TrackCover';
 import {Waveform} from '../components/Waveform';
 
 interface MusicPageProps {
@@ -131,13 +132,17 @@ export function MusicPage({onNavigate}: MusicPageProps) {
             rel="noopener noreferrer"
             className="group border border-[#7E99B3]/25 hover:border-[#FF2A6D] bg-gradient-to-r from-[#161E28] via-[#161E28] to-[#201624] p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-colors duration-150"
           >
-            <div className="flex items-center gap-6">
-              <span className="font-mono text-4xl sm:text-6xl font-bold text-[#FF2A6D] tabular-nums leading-none">
-                01
-              </span>
+            <div className="flex items-center gap-5 sm:gap-6">
+              <TrackCover
+                src={FULL_CATALOG_TRACKS[0].cover}
+                alt={`${FEATURED_TRACK.title} cover art`}
+                rankLabel="01"
+                className="w-16 h-16 sm:w-20 sm:h-20"
+                labelClassName="text-xl"
+              />
               <div>
                 <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#05D9E8]">
-                  TOP STREAMED · {FEATURED_TRACK.date}
+                  01 / TOP STREAMED · {FEATURED_TRACK.date}
                 </span>
                 <h2 className="mt-1.5 text-2xl sm:text-4xl font-bold tracking-tight text-[#EDF2F7] group-hover:text-[#FF2A6D] transition-colors duration-150">
                   {FEATURED_TRACK.title}
@@ -197,7 +202,13 @@ export function MusicPage({onNavigate}: MusicPageProps) {
                         {track.rank}
                       </span>
 
-                      <span className="flex items-center gap-2.5 min-w-0 md:pr-6">
+                      <span className="flex items-center gap-3 min-w-0 md:pr-6">
+                        <TrackCover
+                          src={track.cover}
+                          alt={`${track.title} cover art`}
+                          rankLabel={track.rank}
+                          className="w-11 h-11"
+                        />
                         <span className="text-base sm:text-lg lg:text-xl font-semibold tracking-tight text-[#EDF2F7] group-hover:text-[#FF2A6D] transition-colors duration-150 break-words">
                           {track.title}
                         </span>
@@ -322,7 +333,13 @@ export function MusicPage({onNavigate}: MusicPageProps) {
                       {String(track.number).padStart(2, '0')}
                     </span>
 
-                    <span className="flex items-center gap-2.5 min-w-0 md:pr-6">
+                    <span className="flex items-center gap-3 min-w-0 md:pr-6">
+                      <TrackCover
+                        src={track.cover}
+                        alt={`${track.title} cover art`}
+                        rankLabel={String(track.number).padStart(2, '0')}
+                        className="w-11 h-11"
+                      />
                       <span className="text-base sm:text-lg font-semibold tracking-tight text-[#EDF2F7] group-hover:text-[#FF2A6D] transition-colors duration-150 break-words">
                         {track.title}
                       </span>
@@ -417,10 +434,18 @@ export function MusicPage({onNavigate}: MusicPageProps) {
                 rel="noopener noreferrer"
                 className="group border border-[#7E99B3]/25 hover:border-[#05D9E8] bg-[#161E28]/60 hover:bg-[#1C2634] p-6 flex flex-col justify-between min-h-[150px] transition-colors duration-150"
               >
-                <div className="flex items-center justify-between gap-3 font-mono text-xs">
-                  <span className="text-[#05D9E8] tabular-nums">
-                    {track.date}
-                  </span>
+                <div className="flex items-start justify-between gap-3 font-mono text-xs">
+                  <div className="flex items-center gap-3">
+                    <TrackCover
+                      src={track.cover}
+                      alt={`${track.title} cover art`}
+                      rankLabel={String(track.number).padStart(2, '0')}
+                      className="w-12 h-12"
+                    />
+                    <span className="text-[#05D9E8] tabular-nums">
+                      {track.date}
+                    </span>
+                  </div>
                   <ArrowUpRight
                     className="w-4 h-4 text-[#7E99B3] group-hover:text-[#05D9E8] shrink-0"
                     aria-hidden="true"
