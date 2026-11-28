@@ -111,7 +111,7 @@ export function MusicPage({onNavigate}: MusicPageProps) {
           >
             <div className="px-6 py-6 sm:px-8 flex items-baseline justify-between gap-4">
               <CountUp
-                value="60"
+                value="266"
                 className="text-3xl sm:text-4xl font-bold text-[#EDF2F7] tabular-nums"
               />
               <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#7E99B3]">
@@ -284,7 +284,7 @@ export function MusicPage({onNavigate}: MusicPageProps) {
         </Reveal>
       </section>
 
-      {/* Section 4: Full Catalog (All 60 Tracks) */}
+      {/* Section 4: Full Catalog (All 266 Tracks) */}
       <section
         id="full-catalog"
         className="w-full border-b border-[#7E99B3]/20 scroll-mt-16"
@@ -403,7 +403,7 @@ export function MusicPage({onNavigate}: MusicPageProps) {
                   CATALOG STATUS
                 </p>
                 <p className="mt-2 text-lg sm:text-xl font-bold text-[#EDF2F7] tabular-nums">
-                  {FULL_CATALOG_TRACKS.length} of 60 tracks listed · 0 LP / 0 EP
+                  {FULL_CATALOG_TRACKS.length} of 266 tracks listed · 0 LP / 0 EP
                   — no albums
                 </p>
               </div>
@@ -509,7 +509,7 @@ export function MusicPage({onNavigate}: MusicPageProps) {
                 Listen on BandLab
               </h2>
               <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#7E99B3] tabular-nums">
-                1,430 followers · 76.2K total plays · 60 tracks · 0 LP / 0 EP — no
+                1,430 followers · 76.2K total plays · 266 tracks · 0 LP / 0 EP — no
                 albums
               </p>
             </div>

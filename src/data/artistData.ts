@@ -30,7 +30,7 @@ export const NAV_ROUTES: ReadonlyArray<{route: AppRoute; label: string}> = [
 export const ARTIST_STATS = [
   {value: '1,430', label: 'followers'},
   {value: '76.2K', label: 'total plays'},
-  {value: '60', label: 'tracks'},
+  {value: '266', label: 'tracks'},
 ] as const;
 
 export const FEATURED_TRACK = {
@@ -211,7 +211,7 @@ export const PLATFORMS = [
     platform: 'BandLab',
     url: BANDLAB_PROFILE_URL,
     handle: '@itsttu',
-    details: ['1,430 followers', '76.2K total plays', '60 tracks'],
+    details: ['1,430 followers', '76.2K total plays', '266 tracks'],
     accent: 'pink',
   },
   {

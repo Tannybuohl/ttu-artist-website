@@ -3,7 +3,7 @@ const MARQUEE_SEGMENTS = [
   'VERONA VA',
   'TRAP PUNK',
   'HIP-HOP',
-  '60 TRACKS',
+  '266 TRACKS',
   '76.2K PLAYS',
 ] as const;
 

@@ -185,7 +185,7 @@ export function ConnectPage({onNavigate}: ConnectPageProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 border border-[#7E99B3]/35 hover:border-[#05D9E8] font-mono text-xs uppercase tracking-[0.16em] text-[#EDF2F7] hover:text-[#05D9E8] transition-colors duration-150"
               >
-                <span>Tracks (60)</span>
+                <span>Tracks (266)</span>
                 <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </a>
               <a
