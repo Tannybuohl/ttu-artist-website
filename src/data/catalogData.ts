@@ -715,7 +715,7 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '27 Nov 2024',
     duration: '2:48',
     url: 'https://www.bandlab.com/itsttu/untitled-c528882e',
-    cover: 'https://bl-prod-images.azureedge.net/v1.3/songs/6da803dc-275c-47bc-8d45-76511a9195ca/',
+    cover: 'https://bl-prod-images.azureedge.net/v1.0/songs/6da803dc-275c-47bc-8d45-76511a9195ca/',
   },
   {
     number: 66,
@@ -895,7 +895,7 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '11 Dec 2024',
     duration: '3:12',
     url: 'https://www.bandlab.com/itsttu/davaby-09e9c92d',
-    cover: 'https://bl-prod-images.azureedge.net/v1.3/songs/c392bb4f-13d8-4caa-bc62-41c79305627c4/',
+    cover: 'https://bl-prod-images.azureedge.net/v1.0/songs/c392bb4f-13d8-4caa-bc62-41c79305627c4/',
   },
   {
     number: 84,
@@ -1235,7 +1235,7 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '09 Nov 2024',
     duration: '2:37',
     url: 'https://www.bandlab.com/itsttu/mgk-punk-77901b3c',
-    cover: 'https://bl-prod-images.azureedge.net/v1.3/songs/fc78bfa1-2cc4-416d-aead-d8bc1c8aeaea/',
+    cover: 'https://bl-prod-images.azureedge.net/v1.0/songs/fc78bfa1-2cc4-416d-aead-d8bc1c8aeaea/',
   },
   {
     number: 118,
@@ -1875,7 +1875,7 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '20 Feb 2024',
     duration: '2:44',
     url: 'https://www.bandlab.com/itsttu/untitled-592cbd89',
-    cover: 'https://bl-prod-images.azureedge.net/v1.3/songs/edce7bea-a2f0-4b7c-97dc-fd1f225f371/',
+    cover: 'https://bl-prod-images.azureedge.net/v1.0/songs/edce7bea-a2f0-4b7c-97dc-fd1f225f371/',
   },
   {
     number: 182,
@@ -2145,7 +2145,7 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '26 Feb 2024',
     duration: '2:21',
     url: 'https://www.bandlab.com/itsttu/untitled-889747f8',
-    cover: 'https://bl-prod-images.azureedge.net/v1.3/songs/7fa23c4-8cb0-41a1-9ec2-59fec02ea83f/',
+    cover: 'https://bl-prod-images.azureedge.net/v1.0/songs/7fa23c4-8cb0-41a1-9ec2-59fec02ea83f/',
   },
   {
     number: 209,
@@ -2205,7 +2205,7 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '26 Sep 2026',
     duration: '2:41',
     url: 'https://www.bandlab.com/itsttu/untitled-sep-24-2026-947-pm-8efa9078',
-    cover: 'https://bl-prod-images.azureedge.net/v1.3/songs/5fbb1d8c-25b3-4b6f-a75f-15dbbf57d329/',
+    cover: 'https://bl-prod-images.azureedge.net/v1.0/songs/5fbb1d8c-25b3-4b6f-a75f-15dbbf57d329/',
   },
   {
     number: 215,
@@ -2455,7 +2455,7 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '16 Feb 2024',
     duration: '3:06',
     url: 'https://www.bandlab.com/itsttu/gonna-be-hype-asf-afb39af6',
-    cover: 'https://bl-prod-images.azureedge.net/v1.3/songs/e62d5af6-0842-4613-956a-a7683f9fdd5/',
+    cover: 'https://bl-prod-images.azureedge.net/v1.0/songs/e62d5af6-0842-4613-956a-a7683f9fdd5/',
   },
   {
     number: 240,
@@ -2465,7 +2465,7 @@ export const FULL_CATALOG_TRACKS: CatalogTrack[] = [
     date: '15 Feb 2024',
     duration: '3:23',
     url: 'https://www.bandlab.com/itsttu/untitled-feb-12-2024-132-am-baa0a605',
-    cover: 'https://bl-prod-images.azureedge.net/v1.3/songs/98bd5185-338c-450f-aeb9-d2c8768d2c8/',
+    cover: 'https://bl-prod-images.azureedge.net/v1.0/songs/98bd5185-338c-450f-aeb9-d2c8768d2c8/',
   },
   {
     number: 241,
